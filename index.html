@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>KlikOpO - Web Photobooth</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --maroon: #800020;
+      --maroon-dark: #5C0017;
+      --pink-soft: #fcf0f2;
+      --pink-accent: #ffccd5;
+      --text-main: #2d1e22;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    body { background: #fdf6f7; color: #fff; min-height: 100vh; display: flex; justify-content: center; align-items: center; overflow-x: hidden; }
+    body.app-active { background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%); padding: 16px; }
+    .hidden { display: none !important; }
+
+    /* 1. LANDING PAGE */
+    .landing-wrapper {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      background: #fdf6f7; display: flex; justify-content: center; align-items: center; z-index: 10;
+    }
+    .welcome-stage {
+      position: relative; width: 100%; height: 100%;
+      max-width: calc(100vh * (16 / 9)); max-height: calc(100vw * (9 / 16));
+      display: flex; justify-content: center; align-items: center;
+    }
+    .welcome-bg-img { width: 100%; height: 100%; object-fit: fill; display: block; user-select: none; }
+    .invisible-start-btn {
+      position: absolute; left: 50%; top: 89.2%; transform: translate(-50%, -50%);
+      width: 34.5%; height: 10.5%; background: transparent; border: none; border-radius: 999px; cursor: pointer; z-index: 20;
+    }
+    @media (max-width: 768px) {
+      .welcome-stage { max-width: calc(100vh * (9 / 16)); max-height: calc(100vw * (16 / 9)); }
+      .invisible-start-btn { top: 87.6%; width: 63.5%; height: 6.4%; }
+    }
+
+    /* 2. MODAL INPUT NAMA & QR */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(60, 0, 15, 0.88);
+      backdrop-filter: blur(8px); z-index: 999;
+      display: flex; justify-content: center; align-items: center; padding: 20px;
+    }
+    .modal-card {
+      background: #fff; color: var(--text-main); padding: 30px 25px;
+      border-radius: 22px; max-width: 400px; width: 100%; text-align: center;
+      border: 3px solid var(--maroon); box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+    }
+    .modal-card h2 { color: var(--maroon); font-size: 1.5rem; margin-bottom: 8px; }
+    .modal-card p { font-size: 0.88rem; color: #6C5B55; margin-bottom: 18px; }
+    .input-group { margin-bottom: 18px; text-align: left; }
+    .input-group label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--maroon); margin-bottom: 6px; }
+    .input-group input { width: 100%; padding: 12px 16px; border: 2px solid var(--maroon); border-radius: 12px; font-size: 1rem; outline: none; }
+
+    /* 3. APLIKASI UTAMA */
+    .app-container {
+      max-width: 1050px; width: 100%; background: #fff; color: var(--text-main);
+      padding: 25px; border-radius: 26px; border: 3px solid var(--maroon-dark);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+    }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid var(--pink-soft); padding-bottom: 15px; margin-bottom: 20px; }
+    header h1 { font-size: 1.6rem; color: var(--maroon); font-weight: 800; }
+    .user-greeting { background: var(--pink-soft); padding: 6px 14px; border-radius: 50px; color: var(--maroon); font-weight: 700; font-size: 0.85rem; border: 1px solid var(--maroon); }
+    .main-grid { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; }
+
+    /* PANEL KIRI: KAMERA & PENGATURAN */
+    .left-panel { flex: 1.2; min-width: 310px; display: flex; flex-direction: column; align-items: center; }
+    .video-wrapper {
+      position: relative; width: 100%; max-width: 460px; aspect-ratio: 4/3;
+      background: #1a1214; border-radius: 20px; overflow: hidden;
+      border: 4px solid var(--maroon); box-shadow: 0 8px 25px rgba(128,0,32,0.25);
+    }
+    #webcam { width: 100%; height: 100%; object-fit: cover; transition: transform 0.2s; }
+    .mirror-mode { transform: scaleX(-1); }
+
+    #flip-cam-btn {
+      position: absolute; top: 12px; right: 12px; z-index: 15;
+      background: rgba(255, 255, 255, 0.92); color: var(--maroon); border: 2px solid var(--maroon);
+      border-radius: 50px; padding: 6px 14px; font-size: 0.78rem; font-weight: 800; cursor: pointer;
+    }
+    #countdown-overlay {
+      position: absolute; inset: 0; background: rgba(128,0,32,0.78); color: #fff;
+      font-size: 4.5rem; font-weight: 800; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; z-index: 20; text-align: center; padding: 16px;
+    }
+    #countdown-subtext {
+      font-size: 0.95rem; font-weight: 700; margin-top: 6px; letter-spacing: 0.3px;
+      background: rgba(0,0,0,0.3); padding: 4px 12px; border-radius: 999px;
+    }
+
+    .controls-box { width: 100%; max-width: 460px; margin-top: 15px; display: flex; flex-direction: column; gap: 10px; }
+    .control-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--pink-soft); padding: 9px 14px; border-radius: 12px; border: 1px solid var(--pink-accent);
+    }
+    .control-row.color-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .control-row label { font-size: 0.85rem; font-weight: 700; color: var(--maroon); }
+    select { padding: 7px 10px; border-radius: 8px; border: 1.5px solid var(--maroon); background: #fff; font-size: 0.85rem; font-weight: 600; color: var(--text-main); outline: none; max-width: 215px; }
+
+    /* TIMER PILLS */
+    .timer-options { display: flex; gap: 6px; }
+    .timer-pill {
+      padding: 6px 13px; border-radius: 999px; border: 1.5px solid var(--maroon);
+      background: #fff; color: var(--maroon); font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: 0.15s;
+    }
+    .timer-pill.active { background: var(--maroon); color: #fff; }
+    .timer-pill:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* PALET WARNA COQUETTE, PASTEL, EARTH & IBISPAINT CUSTOM PICKER */
+    .color-header { width: 100%; display: flex; justify-content: space-between; align-items: center; }
+    .active-hex-tag {
+      font-size: 0.72rem; font-weight: 800; color: var(--maroon);
+      background: #fff; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--pink-accent);
+    }
+    .color-swatches { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; width: 100%; }
+    .swatch {
+      width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.16);
+      cursor: pointer; transition: 0.18s; flex-shrink: 0;
+    }
+    .swatch:hover { transform: scale(1.12); }
+    .swatch.active { border: 3px solid var(--maroon); transform: scale(1.16); box-shadow: 0 0 0 2px #fff; }
+
+    .custom-color-wrap {
+      position: relative; display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 10px; border-radius: 999px; border: 1.5px solid var(--maroon);
+      background: conic-gradient(from 90deg, #ff9aa2, #ffdac1, #fff5ba, #b5ead7, #c7ceea, #ff9aa2);
+      cursor: pointer; font-size: 0.72rem; font-weight: 800; color: #2d1e22;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    }
+    .custom-color-wrap input[type="color"] {
+      position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
+    }
+
+    .btn-row { display: flex; gap: 8px; width: 100%; margin-top: 4px; }
+    .btn { width: 100%; padding: 13px 10px; border: none; border-radius: 12px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: 0.2s; }
+    .primary-btn { background: var(--maroon); color: #fff; }
+    .primary-btn:hover { background: var(--maroon-dark); }
+    .pause-btn { background: #f59e0b; color: #fff; max-width: 120px; }
+    .pause-btn.paused { background: #16a34a; color: #fff; }
+    .outline-btn { background: var(--pink-soft); color: var(--maroon); border: 2px solid var(--maroon); }
+    .success-btn { background: var(--maroon-dark); color: #fff; }
+    .btn:disabled { background: #e0d6d8; color: #9c8f92; border-color: #e0d6d8; cursor: not-allowed; }
+
+    /* PANEL KANAN: PHOTO STRIP, FRAME & STIKER */
+    .right-panel { flex: 1; min-width: 280px; display: flex; flex-direction: column; align-items: center; }
+    .right-panel h3 { color: var(--maroon); font-size: 1.05rem; margin-bottom: 10px; }
+
+    .category-tabs { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; max-width: 270px; }
+    .cat-tab {
+      background: var(--pink-soft); color: var(--maroon); border: 1px solid var(--maroon);
+      padding: 4px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .cat-tab.active { background: var(--maroon); color: #fff; }
+
+    .photostrip-frame {
+      position: relative; width: 215px; background: #ffffff;
+      padding: 16px 14px 28px 14px; border-radius: 14px; border: 2px solid var(--maroon);
+      display: flex; flex-direction: column; gap: 10px; overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12); user-select: none; transition: background-color 0.2s;
+    }
+    .frame-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; object-fit: fill; }
+
+    .slots-container { display: flex; flex-direction: column; gap: 10px; width: 100%; z-index: 2; }
+    .photostrip-frame.layout-2x2 .slots-container { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .photo-slot {
+      position: relative; width: 100%; aspect-ratio: 4/3; background: rgba(252, 240, 242, 0.7);
+      border: 1.5px dashed var(--maroon); overflow: hidden;
+      display: flex; justify-content: center; align-items: center;
+      color: var(--maroon); font-size: 0.75rem; font-weight: 700; transition: border-radius 0.2s;
+    }
+    .has-custom-frame .photo-slot { border: none; background: transparent; }
+    .shape-square .photo-slot { border-radius: 2px; }
+    .shape-rounded .photo-slot { border-radius: 16px; }
+    .shape-pill .photo-slot { border-radius: 36px; }
+
+    .photo-slot img.captured-img,
+    .photo-slot video.live-slot-video {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .slot-badge {
+      position: absolute; top: 5px; left: 7px; z-index: 8;
+      background: rgba(128, 0, 32, 0.75); color: #fff;
+      font-size: 0.55rem; font-weight: 800; padding: 1px 6px; border-radius: 8px;
+      pointer-events: none;
+    }
+
+    #sticker-layer { position: absolute; inset: 0; z-index: 15; overflow: hidden; pointer-events: none; }
+    .draggable-sticker {
+      position: absolute; cursor: grab; pointer-events: auto;
+      touch-action: none; user-select: none;
+      display: inline-flex; flex-direction: column; align-items: center;
+    }
+    .sticker-emoji { font-size: var(--sticker-size, 26px); filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25)); line-height: 1; }
+    .sticker-controls {
+      display: none; position: absolute; top: -14px; background: rgba(255,255,255,0.95);
+      border: 1px solid var(--maroon); border-radius: 4px; padding: 1px 2px; gap: 3px; z-index: 50;
+    }
+    .draggable-sticker:hover .sticker-controls, .draggable-sticker:active .sticker-controls { display: flex; }
+    .resize-btn { background: none; border: none; font-size: 9px; font-weight: 800; color: var(--maroon); cursor: pointer; padding: 0 2px; line-height: 1; }
+
+    .strip-footer { position: absolute; bottom: 8px; right: 14px; text-align: right; z-index: 25; pointer-events: none; line-height: 1.15; }
+    .brand-title { display: block; font-size: 0.5rem; font-weight: 800; letter-spacing: 0.8px; color: var(--maroon); text-shadow: 0 0 4px rgba(255,255,255,0.65); }
+    .brand-date { display: block; font-size: 0.42rem; font-weight: 700; color: var(--maroon); text-shadow: 0 0 4px rgba(255,255,255,0.65); opacity: 0.85; }
+
+    .frame-carousel {
+      display: flex; align-items: center; justify-content: space-between; width: 215px;
+      margin-top: 10px; background: var(--pink-soft); border: 1.5px solid var(--maroon);
+      border-radius: 10px; padding: 5px 8px;
+    }
+    .nav-btn { background: var(--maroon); color: #fff; border: none; border-radius: 6px; padding: 4px 9px; cursor: pointer; font-size: 0.8rem; }
+    .frame-name { font-size: 0.75rem; font-weight: 700; color: var(--maroon); max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .emoji-bar {
+      width: 215px; margin-top: 10px; background: #fff8f9; border: 1.5px solid var(--pink-accent);
+      border-radius: 12px; padding: 8px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    .emoji-bar-title { font-size: 0.72rem; font-weight: 800; color: var(--maroon); margin-bottom: 6px; display: block; }
+    .emoji-list { display: flex; justify-content: center; gap: 5px; flex-wrap: wrap; }
+    .emoji-btn { background: none; border: none; font-size: 1.25rem; cursor: pointer; padding: 2px; transition: 0.15s; }
+    .emoji-btn:hover { transform: scale(1.25); }
+    .clear-sticker-btn { font-size: 0.68rem; color: #b00020; background: none; border: none; text-decoration: underline; cursor: pointer; margin-top: 6px; display: inline-block; font-weight: 600; }
+
+    .action-buttons { width: 215px; display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
+    #qrcode-box { display: flex; justify-content: center; margin: 15px auto; padding: 12px; background: #fff; border: 2px solid var(--maroon); border-radius: 14px; width: fit-content; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. LANDING PAGE -->
+  <section id="landing-page" class="landing-wrapper">
+    <div class="welcome-stage">
+      <picture>
+        <source media="(max-width: 768px)" srcset="welcome-mobile.jpg">
+        <img src="welcome-desktop.jpg" alt="KlikOpO Welcome" class="welcome-bg-img">
+      </picture>
+      <button id="enter-app-btn" class="invisible-start-btn" aria-label="Mulai Foto Sekarang"></button>
+    </div>
+  </section>
+
+  <!-- 2. MODAL INPUT NAMA -->
+  <div id="welcome-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h2>Selamat Datang</h2>
+      <p>Masukkan nama panggilan kamu terlebih dahulu untuk memulai sesi foto.</p>
+      <form id="user-form">
+        <div class="input-group">
+          <label for="user-name-input">Nama Panggilan:</label>
+          <input type="text" id="user-name-input" placeholder="Contoh: Yoyow" required autocomplete="off">
+        </div>
+        <button type="submit" class="btn primary-btn">Masuk ke Kamera</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. MODAL QR DOWNLOAD -->
+  <div id="qr-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h2>Scan QR Download</h2>
+      <p id="qr-status-text">Menyiapkan QR Code...</p>
+      <div id="qrcode-box"></div>
+      <button id="close-qr-btn" class="btn primary-btn">Tutup</button>
+    </div>
+  </div>
+
+  <!-- 4. APLIKASI PHOTOBOOTH UTAMA -->
+  <div id="main-app" class="app-container hidden">
+    <header>
+      <h1>KlikOpO Photobooth</h1>
+      <div class="user-greeting">Halo, <span id="user-name-span"></span></div>
+    </header>
+
+    <main class="main-grid">
+      <section class="left-panel">
+        <div class="video-wrapper">
+          <video id="webcam" class="mirror-mode" autoplay playsinline></video>
+          <button id="flip-cam-btn" type="button">Flip Kamera</button>
+          <div id="countdown-overlay" class="hidden">
+            <span id="countdown-number">3</span>
+            <span id="countdown-subtext">Siap-siap pose...</span>
+          </div>
+        </div>
+
+        <div class="controls-box">
+          <div class="control-row">
+            <label for="layout-select">1. Pilih Layout:</label>
+            <select id="layout-select">
+              <option value="3-vert">3 Foto Vertical</option>
+              <option value="4-vert">4 Foto Vertical</option>
+              <option value="2x2">4 Foto Grid (2x2)</option>
+              <option value="2-vert">2 Foto Vertical</option>
+              <option value="1-single">1 Foto Single</option>
+            </select>
+          </div>
+
+          <div class="control-row">
+            <label for="shape-select">2. Bentuk Sudut Foto:</label>
+            <select id="shape-select">
+              <option value="shape-rounded">Melengkung Aesthetic</option>
+              <option value="shape-square">Kotak Persegi Klasik</option>
+              <option value="shape-pill">Oval / Melengkung Penuh</option>
+            </select>
+          </div>
+
+          <div class="control-row">
+            <label for="filter-select">3. Filter Warna:</label>
+            <select id="filter-select">
+              <option value="none">Normal</option>
+              <option value="grayscale(100%)">B&W Klasik</option>
+              <option value="sepia(80%)">Sepia</option>
+              <option value="contrast(125%) brightness(110%)">Bright Pop</option>
+              <option value="brightness(110%) saturate(130%) sepia(20%)">Warm Aesthetic</option>
+              <option value="blur(0.4px) brightness(115%) contrast(92%)">Soft Glow</option>
+              <option value="brightness(125%) contrast(105%) saturate(110%)">Cerah Korea</option>
+              <option value="sepia(45%) contrast(115%) brightness(95%)">Vintage Jadul</option>
+              <option value="brightness(105%) hue-rotate(15deg) saturate(95%)">Cool Tone</option>
+              <option value="contrast(135%) brightness(105%) saturate(120%)">Vibrant Tajam</option>
+            </select>
+          </div>
+
+          <!-- PILIHAN COUNTDOWN 3s / 5s -->
+          <div class="control-row">
+            <label>4. Durasi Countdown:</label>
+            <div class="timer-options">
+              <button type="button" class="timer-pill active" data-sec="3">3 Detik</button>
+              <button type="button" class="timer-pill" data-sec="5">5 Detik</button>
+            </div>
+          </div>
+
+          <!-- PALET WARNA COQUETTE, PASTEL, BUMI + CUSTOM IBISPAINT -->
+          <div class="control-row color-row">
+            <div class="color-header">
+              <label>5. Warna Dasar Frame:</label>
+              <span id="active-hex-label" class="active-hex-tag">Putih (#FFFFFF)</span>
+            </div>
+            <div class="color-swatches">
+              <!-- Netral & Coquette Pink -->
+              <span class="swatch active" data-color="#ffffff" data-name="Putih" style="background:#ffffff;" title="Putih"></span>
+              <span class="swatch" data-color="#fff8f0" data-name="Milk Cream" style="background:#fff8f0;" title="Milk Cream"></span>
+              <span class="swatch" data-color="#fce4ec" data-name="Coquette Blush" style="background:#fce4ec;" title="Coquette Blush"></span>
+              <span class="swatch" data-color="#f8bbd0" data-name="Ribbon Pink" style="background:#f8bbd0;" title="Ribbon Pink"></span>
+              <span class="swatch" data-color="#f48fb1" data-name="Strawberry Milk" style="background:#f48fb1;" title="Strawberry Milk"></span>
+              <!-- Kuning Pastel & Butter -->
+              <span class="swatch" data-color="#fff5ba" data-name="Kuning Pastel" style="background:#fff5ba;" title="Kuning Pastel"></span>
+              <span class="swatch" data-color="#ffecb3" data-name="Butter Vanilla" style="background:#ffecb3;" title="Butter Vanilla"></span>
+              <span class="swatch" data-color="#ffe0b2" data-name="Peach Sorbet" style="background:#ffe0b2;" title="Peach Sorbet"></span>
+              <!-- Pastel Dingin & Lilac -->
+              <span class="swatch" data-color="#e0f2f1" data-name="Mint Pastel" style="background:#e0f2f1;" title="Mint Pastel"></span>
+              <span class="swatch" data-color="#dceefb" data-name="Baby Blue" style="background:#dceefb;" title="Baby Blue"></span>
+              <span class="swatch" data-color="#ede7f6" data-name="Lavender Mist" style="background:#ede7f6;" title="Lavender Mist"></span>
+              <!-- Earth Tone / Bumi -->
+              <span class="swatch" data-color="#e8dcc8" data-name="Oat Latte" style="background:#e8dcc8;" title="Oat Latte"></span>
+              <span class="swatch" data-color="#d5e0d0" data-name="Matcha Sage" style="background:#d5e0d0;" title="Matcha Sage"></span>
+              <span class="swatch" data-color="#d7b89c" data-name="Warm Biscuit" style="background:#d7b89c;" title="Warm Biscuit"></span>
+              <span class="swatch" data-color="#c98a76" data-name="Soft Terracotta" style="background:#c98a76;" title="Soft Terracotta"></span>
+              <span class="swatch" data-color="#6d4c41" data-name="Espresso Earth" style="background:#6d4c41;" title="Espresso Earth"></span>
+              <span class="swatch" data-color="#800020" data-name="Maroon" style="background:#800020;" title="Maroon"></span>
+              <span class="swatch" data-color="#1f1f1f" data-name="Hitam" style="background:#1f1f1f;" title="Hitam"></span>
+
+              <!-- Custom Color Wheel ala ibisPaint -->
+              <label class="custom-color-wrap" title="Pilih warna bebas seperti ibisPaint">
+                <span>Custom 🎨</span>
+                <input type="color" id="custom-color-picker" value="#fff5ba">
+              </label>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button id="start-btn" class="btn primary-btn">Start Photo</button>
+            <button id="pause-btn" type="button" class="btn pause-btn hidden">Jeda</button>
+            <button id="upload-btn" class="btn outline-btn">Unggah Galeri</button>
+            <input type="file" id="gallery-input" accept="image/*" multiple class="hidden">
+          </div>
+        </div>
+      </section>
+
+      <section class="right-panel">
+        <h3>Hasil Photo Strip</h3>
+
+        <div class="category-tabs">
+          <button class="cat-tab active" data-cat="all">Semua</button>
+          <button class="cat-tab" data-cat="idol">Idol</button>
+          <button class="cat-tab" data-cat="cute">Cute</button>
+          <button class="cat-tab" data-cat="flower">Flower</button>
+          <button class="cat-tab" data-cat="maroon">Maroon</button>
+        </div>
+
+        <div id="photostrip" class="photostrip-frame layout-3-vert shape-rounded">
+          <img id="frame-preview" class="frame-overlay hidden" src="" alt="Frame Overlay">
+          <div id="slots-container" class="slots-container"></div>
+          <div id="sticker-layer"></div>
+          <div class="strip-footer" id="strip-footer">
+            <span class="brand-title">KlikOpO</span>
+            <span class="brand-date" id="current-date"></span>
+          </div>
+        </div>
+
+        <div class="frame-carousel">
+          <button id="prev-frame-btn" class="nav-btn">◀</button>
+          <span id="frame-name-display" class="frame-name">Polos</span>
+          <button id="next-frame-btn" class="nav-btn">▶</button>
+        </div>
+
+        <div class="emoji-bar">
+          <span class="emoji-bar-title">Tambah Stiker (Klik lalu atur posisi di foto):</span>
+          <div class="emoji-list">
+            <button type="button" class="emoji-btn">💖</button>
+            <button type="button" class="emoji-btn">✨</button>
+            <button type="button" class="emoji-btn">🎀</button>
+            <button type="button" class="emoji-btn">👑</button>
+            <button type="button" class="emoji-btn">🧸</button>
+            <button type="button" class="emoji-btn">🌸</button>
+            <button type="button" class="emoji-btn">✌️</button>
+            <button type="button" class="emoji-btn">😎</button>
+          </div>
+          <button type="button" id="clear-stickers-btn" class="clear-sticker-btn">Hapus semua stiker</button>
+        </div>
+
+        <div class="action-buttons">
+          <button id="download-btn" class="btn success-btn" disabled>Download PNG</button>
+          <button id="qr-download-btn" class="btn outline-btn" disabled>QR Download (Scan HP)</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <canvas id="hidden-canvas" style="display: none;"></canvas>
+
+  <script>
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwKxhUjEsIYT_x0cO1VX2EyyWfR7f_P5RnFOm65RRQF5TCBpWOOfuNYaPBMivAELda7/exec';
+
+    const landingPage = document.getElementById('landing-page');
+    const welcomeModal = document.getElementById('welcome-modal');
+    const userNameInput = document.getElementById('user-name-input');
+    const mainApp = document.getElementById('main-app');
+    const webcamElement = document.getElementById('webcam');
+    const layoutSelect = document.getElementById('layout-select');
+    const shapeSelect = document.getElementById('shape-select');
+    const filterSelect = document.getElementById('filter-select');
+    const startBtn = document.getElementById('start-btn');
+    const pauseBtn = document.getElementById('pause-btn');
+    const uploadBtn = document.getElementById('upload-btn');
+    const galleryInput = document.getElementById('gallery-input');
+    const countdownOverlay = document.getElementById('countdown-overlay');
+    const countdownNumber = document.getElementById('countdown-number');
+    const countdownSubtext = document.getElementById('countdown-subtext');
+
+    const photostripFrame = document.getElementById('photostrip');
+    const slotsContainer = document.getElementById('slots-container');
+    const framePreview = document.getElementById('frame-preview');
+    const stripFooter = document.getElementById('strip-footer');
+    const currentDateSpan = document.getElementById('current-date');
+    const frameNameDisplay = document.getElementById('frame-name-display');
+    const stickerLayer = document.getElementById('sticker-layer');
+
+    const downloadBtn = document.getElementById('download-btn');
+    const qrDownloadBtn = document.getElementById('qr-download-btn');
+    const qrModal = document.getElementById('qr-modal');
+    const qrStatusText = document.getElementById('qr-status-text');
+    const qrcodeBox = document.getElementById('qrcode-box');
+    const hiddenCanvas = document.getElementById('hidden-canvas');
+
+    const customColorPicker = document.getElementById('custom-color-picker');
+    const activeHexLabel = document.getElementById('active-hex-label');
+
+    let capturedPhotos = [];
+    let currentLayout = '3-vert';
+    let currentShape = 'shape-rounded';
+    let currentCategory = 'all';
+    let currentFrameIndex = 0;
+    let currentBgColor = '#ffffff';
+    let currentTextColor = '#800020';
+    let currentUser = '';
+    let facingMode = 'user';
+    let currentStream = null;
+    let countdownDuration = 3;
+    let isPaused = false;
+
+    currentDateSpan.textContent = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit', year: '2-digit' });
+
+    // 1. WELCOMING & INPUT NAMA
+    function openNameModal() {
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+      welcomeModal.classList.remove('hidden');
+      userNameInput.focus();
+    }
+
+    document.getElementById('enter-app-btn').addEventListener('click', openNameModal);
+
+    window.addEventListener('keydown', (e) => {
+      if (!landingPage.classList.contains('hidden') && welcomeModal.classList.contains('hidden') && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault();
+        openNameModal();
+      }
+    });
+
+    document.getElementById('user-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      currentUser = userNameInput.value.trim();
+      if (!currentUser) return;
+
+      document.getElementById('user-name-span').textContent = currentUser;
+      welcomeModal.classList.add('hidden');
+      landingPage.classList.add('hidden');
+      document.body.classList.add('app-active');
+      mainApp.classList.remove('hidden');
+
+      fetch(`${GOOGLE_SCRIPT_URL}?nama=${encodeURIComponent(currentUser)}`).catch(() => {});
+      initWebcam();
+    });
+
+    // 2. KAMERA, FILTER & LIVE PREVIEW DI DALAM STRIP
+    function attachLiveVideoToOpenSlots() {
+      const slots = slotsContainer.querySelectorAll('.photo-slot');
+      slots.forEach((slot, idx) => {
+        if (!capturedPhotos[idx]) {
+          let vid = slot.querySelector('video.live-slot-video');
+          if (!vid) {
+            slot.innerHTML = `<span class="slot-badge">Live ${idx + 1}</span>`;
+            vid = document.createElement('video');
+            vid.className = 'live-slot-video';
+            vid.autoplay = true;
+            vid.playsInline = true;
+            vid.muted = true;
+            slot.appendChild(vid);
+          }
+          if (currentStream && vid.srcObject !== currentStream) {
+            vid.srcObject = currentStream;
+          }
+          vid.classList.toggle('mirror-mode', facingMode === 'user');
+          vid.style.filter = filterSelect.value || 'none';
+        }
+      });
+      applyIdolClippingOverlays();
+    }
+
+    async function initWebcam() {
+      if (currentStream) currentStream.getTracks().forEach(track => track.stop());
+      try {
+        currentStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode, width: { ideal: 1280 }, height: { ideal: 960 } },
+          audio: false
+        });
+        webcamElement.srcObject = currentStream;
+        webcamElement.classList.toggle('mirror-mode', facingMode === 'user');
+        attachLiveVideoToOpenSlots();
+      } catch {
+        alert("Kamera tidak dapat diakses. Kamu tetap bisa menggunakan tombol 'Unggah Galeri'.");
+      }
+    }
+
+    document.getElementById('flip-cam-btn').addEventListener('click', () => {
+      facingMode = facingMode === 'user' ? 'environment' : 'user';
+      initWebcam();
+    });
+
+    filterSelect.addEventListener('change', (e) => {
+      webcamElement.style.filter = e.target.value;
+      document.querySelectorAll('video.live-slot-video, img.slot-frame-clip').forEach(el => {
+        el.style.filter = e.target.value;
+      });
+    });
+
+    // 3. DATABASE FRAME & UKURAN KANVAS SESUAI DESAIN CANVA (600px lebar)
+    const FRAME_DATABASE = {
+      '3-vert': [
+        { name: 'Polos (Warna Otomatis)', file: 'none', cat: 'all' },
+        { name: '3V Keonho', file: 'frames/frame-3vert-keonho.png', cat: 'idol', yOffsets: [6, 7, 13] },
+        { name: '3V Chio', file: 'frames/frame-3vert-chio.png', cat: 'idol', yOffsets: [6, 7, 13] },
+        { name: '3V Jaehyun', file: 'frames/frame-3vert-jaehyun.png', cat: 'idol', yOffsets: [6, 7, 13] },
+        { name: '3V Mingyu', file: 'frames/frame-3vert-mingyu.png', cat: 'idol', yOffsets: [6, 7, 13] },
+        { name: '3V Mingyu 2', file: 'frames/frame-3vert-mingyu2.png', cat: 'idol', yOffsets: [6, 7, 13] },
+        { name: '3V Jake', file: 'frames/frame-3vert-jake.png', cat: 'idol', yOffsets: [6, 7, 13] },
+        { name: '3V Flower', file: 'frames/frame-3vert-flower.png', cat: 'flower' },
+        { name: '3V Floral', file: 'frames/frame-3vert-floral.png', cat: 'flower' },
+        { name: '3V Maroon', file: 'frames/frame-3vert-maroon.png', cat: 'maroon' },
+        { name: '3V Vintage', file: 'frames/frame-3vert-vintage.png', cat: 'cute' },
+        { name: '3V Vintage 1', file: 'frames/frame-3vert-vintage1.png', cat: 'cute' },
+        { name: '3V Vintage 2', file: 'frames/frame-3vert-vintage2.png', cat: 'cute' }
+      ],
+      '4-vert': [
+        { name: 'Polos (Warna Otomatis)', file: 'none', cat: 'all' },
+        { name: '4V Cute', file: 'frames/frame-4vert-cute.png', cat: 'cute' },
+        { name: '4V Maroon', file: 'frames/frame-4vert-maroon.png', cat: 'maroon' }
+      ],
+      '2x2': [
+        { name: 'Polos (Warna Otomatis)', file: 'none', cat: 'all' },
+        { name: 'Grid Cute', file: 'frames/frame-2x2-cute.png', cat: 'cute' },
+        { name: 'Grid Cute 1', file: 'frames/frame-2x2-cute1.png', cat: 'cute' },
+        { name: 'Grid Cute 2', file: 'frames/frame-2x2-cute2.png', cat: 'cute' },
+        { name: 'Grid Cute 3', file: 'frames/frame-2x2-cute3.png', cat: 'cute' },
+        { name: 'Grid Flower', file: 'frames/frame-2x2-flower.png', cat: 'flower' },
+        { name: 'Grid Maroon', file: 'frames/frame-2x2-maroon.png', cat: 'maroon' }
+      ],
+      '2-vert': [
+        { name: 'Polos (Warna Otomatis)', file: 'none', cat: 'all' },
+        { name: '2V Flower', file: 'frames/frame-2vert-flower.png', cat: 'flower' },
+        { name: '2V Ryul', file: 'frames/frame-2vert-ryul.png', cat: 'idol', yOffsets: [6, 13] },
+        { name: '2V Haruto', file: 'frames/frame-2vert-haruto.png', cat: 'idol', yOffsets: [6, 13] },
+        { name: '2V Ryul 2', file: 'frames/frame-2vert-ryul2.png', cat: 'idol', yOffsets: [6, 13] },
+        { name: '2V Maroon', file: 'frames/frame-2vert-maroon.png', cat: 'maroon' }
+      ],
+      '1-single': [
+        { name: 'Polos (Warna Otomatis)', file: 'none', cat: 'all' },
+        { name: 'Single Cute', file: 'frames/frame-1single-cute.png', cat: 'cute' },
+        { name: 'Single Cute 1', file: 'frames/frame-1single-cute1.png', cat: 'cute' },
+        { name: 'Single Cute 2', file: 'frames/frame-1single-cute2.png', cat: 'cute' },
+        { name: 'Single Cute 3', file: 'frames/frame-1single-cute3.png', cat: 'cute' },
+        { name: 'Single Flower', file: 'frames/frame-1single-flower.png', cat: 'flower' },
+        { name: 'Single Maroon', file: 'frames/frame-single-maroon.png', cat: 'maroon' },
+        { name: 'Single Love', file: 'frames/frame-single-love.png', cat: 'cute' }
+      ]
+    };
+
+    const LAYOUT_CONFIGS = {
+      '1-single': { totalPhotos: 1, cols: 1, exportW: 600, exportH: 548 },
+      '2-vert':   { totalPhotos: 2, cols: 1, exportW: 600, exportH: 965 },
+      '3-vert':   { totalPhotos: 3, cols: 1, exportW: 600, exportH: 1383 },
+      '4-vert':   { totalPhotos: 4, cols: 1, exportW: 600, exportH: 1790 },
+      '2x2':      { totalPhotos: 4, cols: 2, exportW: 600, exportH: 553 }
+    };
+
+    function getFilteredFrames() {
+      const list = FRAME_DATABASE[currentLayout] || [];
+      if (currentCategory === 'all') return list;
+      const filtered = list.filter(f => f.cat === currentCategory || f.file === 'none');
+      return filtered.length ? filtered : list;
+    }
+
+    function applyIdolClippingOverlays() {
+      document.querySelectorAll('.slot-frame-clip').forEach(el => el.remove());
+      const list = getFilteredFrames();
+      const currentFrame = list[currentFrameIndex];
+      if (!currentFrame || currentFrame.file === 'none' || currentFrame.cat !== 'idol') return;
+
+      const activeFilter = filterSelect.value || 'none';
+      const slots = slotsContainer.querySelectorAll('.photo-slot');
+      slots.forEach((slot, idx) => {
+        const yOffset = Array.isArray(currentFrame.yOffsets)
+          ? (currentFrame.yOffsets[idx] ?? 0)
+          : (currentFrame.yOffset || 0);
+
+        const clipOverlay = document.createElement('img');
+        clipOverlay.src = currentFrame.file;
+        clipOverlay.className = 'slot-frame-clip';
+        clipOverlay.style.cssText = `
+          position: absolute;
+          left: -${slot.offsetLeft}px;
+          top: ${-slot.offsetTop + yOffset}px;
+          width: ${photostripFrame.clientWidth}px;
+          height: ${photostripFrame.clientHeight}px;
+          max-width: none;
+          pointer-events: none;
+          z-index: 6;
+          object-fit: fill;
+          filter: ${activeFilter};
+        `;
+        slot.appendChild(clipOverlay);
+      });
+    }
+
+    function updateFrameDisplay() {
+      const list = getFilteredFrames();
+      if (currentFrameIndex >= list.length) currentFrameIndex = 0;
+      const currentFrame = list[currentFrameIndex];
+      frameNameDisplay.textContent = currentFrame.name;
+
+      document.querySelectorAll('.slot-frame-clip').forEach(el => el.remove());
+
+      if (currentFrame.file !== 'none') {
+        photostripFrame.classList.add('has-custom-frame');
+        if (currentFrame.cat === 'idol') {
+          framePreview.classList.add('hidden');
+          applyIdolClippingOverlays();
+        } else {
+          framePreview.src = currentFrame.file;
+          framePreview.classList.remove('hidden');
+        }
+      } else {
+        framePreview.classList.add('hidden');
+        photostripFrame.classList.remove('has-custom-frame');
+      }
+    }
+
+    document.querySelectorAll('.cat-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        currentCategory = tab.dataset.cat;
+        currentFrameIndex = 0;
+        updateFrameDisplay();
+      });
+    });
+
+    document.getElementById('prev-frame-btn').addEventListener('click', () => {
+      const list = getFilteredFrames();
+      currentFrameIndex = (currentFrameIndex - 1 + list.length) % list.length;
+      updateFrameDisplay();
+    });
+
+    document.getElementById('next-frame-btn').addEventListener('click', () => {
+      const list = getFilteredFrames();
+      currentFrameIndex = (currentFrameIndex + 1) % list.length;
+      updateFrameDisplay();
+    });
+
+    // 4. WARNA PASTEL, COQUETTE, EARTH & CUSTOM COLOR PICKER (OTOMATIS KONTRAS TEKS)
+    function getContrastTextColor(hex) {
+      const clean = hex.replace('#', '');
+      const r = parseInt(clean.substring(0, 2), 16);
+      const g = parseInt(clean.substring(2, 4), 16);
+      const b = parseInt(clean.substring(4, 6), 16);
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b);
+      return luminance > 150 ? '#5C0017' : '#ffffff';
+    }
+
+    function applyFrameBackgroundColor(hexColor, labelName = 'Custom') {
+      currentBgColor = hexColor;
+      currentTextColor = getContrastTextColor(hexColor);
+      photostripFrame.style.backgroundColor = currentBgColor;
+      stripFooter.querySelectorAll('span').forEach(sp => {
+        sp.style.color = currentTextColor;
+        sp.style.textShadow = currentTextColor === '#ffffff'
+          ? '0 1px 4px rgba(0,0,0,0.6)'
+          : '0 0 4px rgba(255,255,255,0.75)';
+      });
+      activeHexLabel.textContent = `${labelName} (${hexColor.toUpperCase()})`;
+    }
+
+    document.querySelectorAll('.swatch').forEach(swatch => {
+      swatch.addEventListener('click', () => {
+        document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+        swatch.classList.add('active');
+        const hex = swatch.dataset.color;
+        const name = swatch.dataset.name || 'Warna';
+        customColorPicker.value = hex;
+        applyFrameBackgroundColor(hex, name);
+      });
+    });
+
+    customColorPicker.addEventListener('input', (e) => {
+      document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      applyFrameBackgroundColor(e.target.value, 'Custom');
+    });
+
+    shapeSelect.addEventListener('change', (e) => {
+      currentShape = e.target.value;
+      photostripFrame.className = `photostrip-frame layout-${currentLayout} ${currentShape}`;
+      const list = getFilteredFrames();
+      if (list[currentFrameIndex]?.file !== 'none') {
+        photostripFrame.classList.add('has-custom-frame');
+      }
+    });
+
+    function setDownloadButtonsState(enabled) {
+      downloadBtn.disabled = !enabled;
+      qrDownloadBtn.disabled = !enabled;
+    }
+
+    function renderSlots() {
+      currentLayout = layoutSelect.value;
+      const config = LAYOUT_CONFIGS[currentLayout];
+      photostripFrame.className = `photostrip-frame layout-${currentLayout} ${currentShape}`;
+      slotsContainer.innerHTML = '';
+      capturedPhotos = [];
+      currentFrameIndex = 0;
+      setDownloadButtonsState(false);
+
+      for (let i = 1; i <= config.totalPhotos; i++) {
+        const slot = document.createElement('div');
+        slot.className = 'photo-slot';
+        slot.id = `slot-${i}`;
+        slot.textContent = `Foto ${i}`;
+        slotsContainer.appendChild(slot);
+      }
+      updateFrameDisplay();
+      if (currentStream) attachLiveVideoToOpenSlots();
+    }
+    renderSlots();
+    layoutSelect.addEventListener('change', renderSlots);
+
+    // 5. PILIH TIMER (3s / 5s) + COUNTDOWN DENGAN TOMBOL JEDA (PAUSE/RESUME)
+    document.querySelectorAll('.timer-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('.timer-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        countdownDuration = parseInt(pill.dataset.sec, 10) || 3;
+      });
+    });
+
+    pauseBtn.addEventListener('click', () => {
+      isPaused = !isPaused;
+      if (isPaused) {
+        pauseBtn.textContent = 'Lanjut';
+        pauseBtn.classList.add('paused');
+        countdownSubtext.textContent = 'Dijeda — klik "Lanjut" jika pose siap!';
+      } else {
+        pauseBtn.textContent = 'Jeda';
+        pauseBtn.classList.remove('paused');
+        countdownSubtext.textContent = 'Lanjut hitung mundur...';
+      }
+    });
+
+    function waitWithPauseSupport(ms) {
+      return new Promise(resolve => {
+        let elapsed = 0;
+        const step = 100;
+        const timer = setInterval(() => {
+          if (!isPaused) {
+            elapsed += step;
+            if (elapsed >= ms) {
+              clearInterval(timer);
+              resolve();
+            }
+          }
+        }, step);
+      });
+    }
+
+    function runCountdown(seconds, photoNum, totalNum) {
+      return new Promise(async resolve => {
+        countdownOverlay.classList.remove('hidden');
+        for (let count = seconds; count >= 1; count--) {
+          countdownNumber.textContent = count;
+          if (!isPaused) {
+            countdownSubtext.textContent = `Foto ${photoNum} dari ${totalNum} — Tahan pose!`;
+          }
+          await waitWithPauseSupport(1000);
+        }
+        countdownOverlay.classList.add('hidden');
+        resolve();
+      });
+    }
+
+    startBtn.addEventListener('click', async () => {
+      const config = LAYOUT_CONFIGS[currentLayout];
+      isPaused = false;
+      pauseBtn.textContent = 'Jeda';
+      pauseBtn.classList.remove('paused');
+      pauseBtn.classList.remove('hidden');
+
+      startBtn.disabled = uploadBtn.disabled = layoutSelect.disabled = true;
+      document.querySelectorAll('.timer-pill').forEach(p => p.disabled = true);
+      setDownloadButtonsState(false);
+      capturedPhotos = [];
+      attachLiveVideoToOpenSlots();
+
+      for (let i = 1; i <= config.totalPhotos; i++) {
+        await runCountdown(countdownDuration, i, config.totalPhotos);
+        captureToSlot(i);
+        if (i < config.totalPhotos) {
+          await waitWithPauseSupport(750);
+        }
+      }
+
+      isPaused = false;
+      pauseBtn.classList.add('hidden');
+      startBtn.disabled = uploadBtn.disabled = layoutSelect.disabled = false;
+      document.querySelectorAll('.timer-pill').forEach(p => p.disabled = false);
+      setDownloadButtonsState(true);
+    });
+
+    function captureToSlot(slotIndex) {
+      const canvas = document.createElement('canvas');
+      canvas.width = webcamElement.videoWidth || 640;
+      canvas.height = webcamElement.videoHeight || 480;
+      const ctx = canvas.getContext('2d');
+
+      ctx.save();
+      if (facingMode === 'user') {
+        ctx.translate(canvas.width, 0);
+        ctx.scale(-1, 1);
+      }
+      ctx.filter = webcamElement.style.filter || 'none';
+      ctx.drawImage(webcamElement, 0, 0, canvas.width, canvas.height);
+      ctx.restore();
+
+      const dataUrl = canvas.toDataURL('image/png');
+      capturedPhotos[slotIndex - 1] = dataUrl;
+      document.getElementById(`slot-${slotIndex}`).innerHTML = `<img class="captured-img" src="${dataUrl}" />`;
+      applyIdolClippingOverlays();
+    }
+
+    function processGalleryFile(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            canvas.width = img.width;
+            canvas.height = img.height;
+            const ctx = canvas.getContext('2d');
+            ctx.filter = filterSelect.value || 'none';
+            ctx.drawImage(img, 0, 0);
+            resolve(canvas.toDataURL('image/png'));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    uploadBtn.addEventListener('click', () => {
+      galleryInput.value = '';
+      galleryInput.click();
+    });
+
+    galleryInput.addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files);
+      if (!files.length) return;
+
+      const config = LAYOUT_CONFIGS[currentLayout];
+      const selectedFiles = files.slice(0, config.totalPhotos);
+      capturedPhotos = [];
+
+      for (let i = 0; i < selectedFiles.length; i++) {
+        const dataUrl = await processGalleryFile(selectedFiles[i]);
+        capturedPhotos.push(dataUrl);
+        document.getElementById(`slot-${i + 1}`).innerHTML = `<img class="captured-img" src="${dataUrl}" />`;
+      }
+
+      while (capturedPhotos.length < config.totalPhotos) {
+        const lastPhoto = capturedPhotos[capturedPhotos.length - 1];
+        capturedPhotos.push(lastPhoto);
+        document.getElementById(`slot-${capturedPhotos.length}`).innerHTML = `<img class="captured-img" src="${lastPhoto}" />`;
+      }
+
+      applyIdolClippingOverlays();
+      setDownloadButtonsState(true);
+    });
+
+    // 6. STIKER DRAG & RESIZE
+    document.querySelectorAll('.emoji-btn').forEach(btn => {
+      btn.addEventListener('click', () => addSticker(btn.textContent));
+    });
+
+    document.getElementById('clear-stickers-btn').addEventListener('click', () => {
+      stickerLayer.innerHTML = '';
+    });
+
+    function addSticker(emojiChar) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'draggable-sticker';
+      wrapper.style.left = '85px';
+      wrapper.style.top = '120px';
+      wrapper.style.setProperty('--sticker-size', '26px');
+
+      const controls = document.createElement('div');
+      controls.className = 'sticker-controls';
+
+      const minusBtn = document.createElement('button');
+      minusBtn.className = 'resize-btn';
+      minusBtn.textContent = '-';
+      minusBtn.onclick = (e) => {
+        e.stopPropagation();
+        const curr = parseInt(wrapper.style.getPropertyValue('--sticker-size')) || 26;
+        wrapper.style.setProperty('--sticker-size', Math.max(14, curr - 4) + 'px');
+      };
+
+      const plusBtn = document.createElement('button');
+      plusBtn.className = 'resize-btn';
+      plusBtn.textContent = '+';
+      plusBtn.onclick = (e) => {
+        e.stopPropagation();
+        const curr = parseInt(wrapper.style.getPropertyValue('--sticker-size')) || 26;
+        wrapper.style.setProperty('--sticker-size', Math.min(64, curr + 4) + 'px');
+      };
+
+      const delBtn = document.createElement('button');
+      delBtn.className = 'resize-btn';
+      delBtn.textContent = '×';
+      delBtn.onclick = (e) => {
+        e.stopPropagation();
+        wrapper.remove();
+      };
+
+      controls.append(minusBtn, plusBtn, delBtn);
+
+      const span = document.createElement('span');
+      span.className = 'sticker-emoji';
+      span.textContent = emojiChar;
+
+      wrapper.append(controls, span);
+      stickerLayer.appendChild(wrapper);
+
+      let isDragging = false, startX = 0, startY = 0, origX = 0, origY = 0;
+      wrapper.addEventListener('pointerdown', (e) => {
+        if (e.target.classList.contains('resize-btn')) return;
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        origX = parseFloat(wrapper.style.left) || 0;
+        origY = parseFloat(wrapper.style.top) || 0;
+        wrapper.setPointerCapture(e.pointerId);
+      });
+
+      wrapper.addEventListener('pointermove', (e) => {
+        if (!isDragging) return;
+        const rect = photostripFrame.getBoundingClientRect();
+        const newX = Math.max(0, Math.min(rect.width - 24, origX + (e.clientX - startX)));
+        const newY = Math.max(0, Math.min(rect.height - 24, origY + (e.clientY - startY)));
+        wrapper.style.left = newX + 'px';
+        wrapper.style.top = newY + 'px';
+      });
+
+      wrapper.addEventListener('pointerup', () => { isDragging = false; });
+    }
+
+    // 7. RENDER FINAL PNG & QR DOWNLOAD KE GOOGLE DRIVE
+    function loadImageSafe(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    function drawImageCover(ctx, img, x, y, w, h) {
+      const imgRatio = img.width / img.height;
+      const boxRatio = w / h;
+      let sx = 0, sy = 0, sw = img.width, sh = img.height;
+      if (imgRatio > boxRatio) {
+        sw = img.height * boxRatio;
+        sx = (img.width - sw) / 2;
+      } else {
+        sh = img.width / boxRatio;
+        sy = (img.height - sh) / 2;
+      }
+      ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+    }
+
+    async function generateFinalStripDataURL() {
+      const stripRect = photostripFrame.getBoundingClientRect();
+      const layoutCfg = LAYOUT_CONFIGS[currentLayout];
+      const scaleX = layoutCfg.exportW / stripRect.width;
+      const scaleY = layoutCfg.exportH / stripRect.height;
+
+      hiddenCanvas.width = layoutCfg.exportW;
+      hiddenCanvas.height = layoutCfg.exportH;
+
+      const ctx = hiddenCanvas.getContext('2d');
+      ctx.fillStyle = currentBgColor;
+      ctx.fillRect(0, 0, hiddenCanvas.width, hiddenCanvas.height);
+
+      let radiusPx = 16 * scaleX;
+      if (currentShape === 'shape-square') radiusPx = 2 * scaleX;
+      if (currentShape === 'shape-pill') radiusPx = 36 * scaleX;
+
+      const list = getFilteredFrames();
+      const activeFrame = list[currentFrameIndex];
+      const frameImg = (activeFrame && activeFrame.file !== 'none') ? await loadImageSafe(activeFrame.file) : null;
+
+      const slotEls = slotsContainer.querySelectorAll('.photo-slot');
+      for (let i = 0; i < slotEls.length; i++) {
+        if (!capturedPhotos[i]) continue;
+        const slotRect = slotEls[i].getBoundingClientRect();
+        const x = (slotRect.left - stripRect.left) * scaleX;
+        const y = (slotRect.top - stripRect.top) * scaleY;
+        const w = slotRect.width * scaleX;
+        const h = slotRect.height * scaleY;
+
+        const rawYOffset = Array.isArray(activeFrame?.yOffsets)
+          ? (activeFrame.yOffsets[i] ?? 0)
+          : (activeFrame?.yOffset || 0);
+        const yOffsetScaled = rawYOffset * scaleY;
+
+        const photoImg = await loadImageSafe(capturedPhotos[i]);
+        if (photoImg) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(x, y, w, h, radiusPx);
+          ctx.clip();
+          drawImageCover(ctx, photoImg, x, y, w, h);
+
+          if (frameImg && activeFrame.cat === 'idol') {
+            ctx.filter = filterSelect.value || 'none';
+            ctx.drawImage(frameImg, 0, yOffsetScaled, hiddenCanvas.width, hiddenCanvas.height);
+            ctx.filter = 'none';
+          }
+          ctx.restore();
+        }
+      }
+
+      if (frameImg && activeFrame.cat !== 'idol') {
+        ctx.drawImage(frameImg, 0, 0, hiddenCanvas.width, hiddenCanvas.height);
+      }
+
+      const stickers = stickerLayer.querySelectorAll('.draggable-sticker');
+      stickers.forEach(st => {
+        const stRect = st.getBoundingClientRect();
+        const sx = (stRect.left - stripRect.left) * scaleX;
+        const sy = (stRect.top - stripRect.top) * scaleY;
+        const fontSize = (parseInt(st.style.getPropertyValue('--sticker-size')) || 26) * scaleX;
+        const emojiChar = st.querySelector('.sticker-emoji').textContent;
+
+        ctx.font = `${fontSize}px "Plus Jakarta Sans", sans-serif`;
+        ctx.textBaseline = 'top';
+        ctx.fillText(emojiChar, sx, sy);
+      });
+
+      ctx.fillStyle = currentTextColor;
+      ctx.textAlign = 'right';
+      ctx.font = `800 ${7.5 * scaleX}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillText('KlikOpO', hiddenCanvas.width - (14 * scaleX), hiddenCanvas.height - (15 * scaleY));
+      ctx.font = `700 ${6 * scaleX}px "Plus Jakarta Sans", sans-serif`;
+      ctx.fillText(currentDateSpan.textContent, hiddenCanvas.width - (14 * scaleX), hiddenCanvas.height - (7.5 * scaleY));
+
+      return hiddenCanvas.toDataURL('image/png');
+    }
+
+    downloadBtn.addEventListener('click', async () => {
+      downloadBtn.disabled = true;
+      downloadBtn.textContent = 'Memproses...';
+      const dataUrl = await generateFinalStripDataURL();
+      const link = document.createElement('a');
+      link.download = `KlikOpO-${currentUser || 'foto'}-${Date.now()}.png`;
+      link.href = dataUrl;
+      link.click();
+      downloadBtn.textContent = 'Download PNG';
+      downloadBtn.disabled = false;
+    });
+
+    qrDownloadBtn.addEventListener('click', async () => {
+      qrModal.classList.remove('hidden');
+      qrcodeBox.innerHTML = '';
+      qrStatusText.textContent = 'Mengunggah foto ke Google Drive...';
+
+      const dataUrl = await generateFinalStripDataURL();
+      const base64Only = dataUrl.split(',')[1];
+      const fileName = `KlikOpO-${currentUser || 'foto'}-${Date.now()}.png`;
+
+      try {
+        const res = await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            nama: currentUser,
+            name: currentUser,
+            filename: fileName,
+            image: dataUrl,
+            photo: dataUrl,
+            base64: base64Only
+          })
+        });
+
+        const textRes = await res.text();
+        let downloadLink = '';
+        try {
+          const result = JSON.parse(textRes);
+          downloadLink = result.url || result.link || result.fileUrl || result.downloadUrl || '';
+        } catch {
+          if (textRes.startsWith('http')) downloadLink = textRes.trim();
+        }
+
+        if (!downloadLink) throw new Error('Link kosong');
+
+        qrStatusText.textContent = 'Scan QR di bawah menggunakan kamera HP kamu:';
+        new QRCode(qrcodeBox, { text: downloadLink, width: 180, height: 180 });
+      } catch {
+        qrStatusText.textContent = 'Gagal membuat link online. Silakan coba lagi.';
+      }
+    });
+
+    document.getElementById('close-qr-btn').addEventListener('click', () => {
+      qrModal.classList.add('hidden');
+    });
+  </script>
+</body>
+</html>
