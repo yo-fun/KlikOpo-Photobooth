@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#fdf6f7">
+  <meta name="theme-color" content="#800020">
   <title>KlikOpO - Web Photobooth</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -18,34 +18,97 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
-    html, body { background: #fdf6f7; color: #fff; min-height: 100vh; display: flex; justify-content: center; align-items: center; overflow-x: hidden; }
-    body.app-active { background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%); padding: 16px; }
+    html, body {
+      background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+    }
+    body.app-active {
+      background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+      padding: 16px;
+    }
     .hidden { display: none !important; }
 
     /* 1. LANDING PAGE */
     .landing-wrapper {
-      position: fixed; inset: 0; width: 100vw; height: 100vh;
-      background: #fdf6f7; display: flex; justify-content: center; align-items: center;
-      overflow: hidden; z-index: 10;
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #fdf6f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      z-index: 10;
     }
     .welcome-stage {
-      position: relative; width: 100%; height: 100%;
-      max-width: calc(100vh * (16 / 9)); max-height: calc(100vw * (9 / 16));
-      display: flex; justify-content: center; align-items: center;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      max-width: calc(100vh * (16 / 9));
+      max-height: calc(100vw * (9 / 16));
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
-    .welcome-bg-img { width: 100%; height: 100%; object-fit: fill; display: block; user-select: none; }
-    .invisible-start-btn {
-      position: absolute; left: 50%; top: 89.2%; transform: translate(-50%, -50%);
-      width: 34.5%; height: 10.5%; background: transparent; border: none; border-radius: 999px; cursor: pointer; z-index: 20;
+    .welcome-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+      user-select: none;
     }
+
+    /* TOMBOL MULAI FOTO SEKARANG (DIBUAT LANGSUNG DI KODE) */
+    .start-cta-btn {
+      position: absolute;
+      left: 50%;
+      bottom: 6.5%;
+      transform: translateX(-50%);
+      background: var(--maroon);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 15px 38px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      cursor: pointer;
+      z-index: 20;
+      box-shadow: 0 8px 22px rgba(128, 0, 32, 0.32);
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .start-cta-btn:hover {
+      background: var(--maroon-dark);
+      box-shadow: 0 10px 26px rgba(92, 0, 23, 0.4);
+    }
+    .start-cta-btn:active {
+      transform: translateX(-50%) scale(0.96);
+    }
+
     @media (max-width: 768px) {
       .welcome-stage {
-        position: absolute; left: 0; top: -14%;
-        width: 100%; height: 128%;
-        max-width: none; max-height: none;
+        position: relative;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        max-width: none;
+        max-height: none;
       }
-      .invisible-start-btn {
-        top: 85.5%; width: 66%; height: 7.5%;
+      .start-cta-btn {
+        bottom: 13.5%;
+        width: 68%;
+        max-width: 290px;
+        padding: 14px 20px;
+        font-size: 1rem;
+        text-align: center;
       }
     }
 
@@ -245,10 +308,10 @@
   <section id="landing-page" class="landing-wrapper">
     <div class="welcome-stage">
       <picture>
-        <source media="(max-width: 768px)" srcset="welcome-mobile.jpg?v=2">
-        <img src="welcome-desktop.jpg?v=2" alt="KlikOpO Welcome" class="welcome-bg-img">
+        <source media="(max-width: 768px)" srcset="welcome-mobile.jpg?v=4">
+        <img src="welcome-desktop.jpg?v=4" alt="KlikOpO Welcome" class="welcome-bg-img">
       </picture>
-      <button id="enter-app-btn" class="invisible-start-btn" aria-label="Mulai Foto Sekarang"></button>
+      <button id="enter-app-btn" class="start-cta-btn">Mulai Foto Sekarang</button>
     </div>
   </section>
 
