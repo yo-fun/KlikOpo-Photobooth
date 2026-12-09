@@ -22,65 +22,33 @@
     body.app-active { background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%); padding: 16px; }
     .hidden { display: none !important; }
 
-    /* 1. LANDING PAGE FULLSCREEN EDGE-TO-EDGE */
-.landing-wrapper {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  background: #fdf6f7;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  z-index: 10;
-}
-.welcome-stage {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  max-width: calc(100vh * (16 / 9));
-  max-height: calc(100vw * (9 / 16));
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.welcome-bg-img {
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-  display: block;
-  user-select: none;
-}
-.invisible-start-btn {
-  position: absolute;
-  left: 50%;
-  top: 89.2%;
-  transform: translate(-50%, -50%);
-  width: 34.5%;
-  height: 10.5%;
-  background: transparent;
-  border: none;
-  border-radius: 999px;
-  cursor: pointer;
-  z-index: 20;
-}
-@media (max-width: 768px) {
-  .welcome-stage {
-    position: absolute;
-    left: 0;
-    top: -6%;
-    width: 100%;
-    height: 112%;
-    max-width: none;
-    max-height: none;
-  }
-  .invisible-start-btn {
-    top: 86%;
-    width: 66%;
-    height: 7.5%;
-  }
-}
+    /* 1. LANDING PAGE */
+    .landing-wrapper {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      background: #fdf6f7; display: flex; justify-content: center; align-items: center;
+      overflow: hidden; z-index: 10;
+    }
+    .welcome-stage {
+      position: relative; width: 100%; height: 100%;
+      max-width: calc(100vh * (16 / 9)); max-height: calc(100vw * (9 / 16));
+      display: flex; justify-content: center; align-items: center;
+    }
+    .welcome-bg-img { width: 100%; height: 100%; object-fit: fill; display: block; user-select: none; }
+    .invisible-start-btn {
+      position: absolute; left: 50%; top: 89.2%; transform: translate(-50%, -50%);
+      width: 34.5%; height: 10.5%; background: transparent; border: none; border-radius: 999px; cursor: pointer; z-index: 20;
+    }
+    @media (max-width: 768px) {
+      .welcome-stage {
+        position: absolute; left: 0; top: -14%;
+        width: 100%; height: 128%;
+        max-width: none; max-height: none;
+      }
+      .invisible-start-btn {
+        top: 85.5%; width: 66%; height: 7.5%;
+      }
+    }
+
     /* 2. MODAL INPUT NAMA & QR */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(60, 0, 15, 0.88);
@@ -152,7 +120,7 @@
     .timer-pill.active { background: var(--maroon); color: #fff; }
     .timer-pill:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    /* PALET WARNA COQUETTE, PASTEL, EARTH & IBISPAINT CUSTOM PICKER */
+    /* PALET WARNA COQUETTE, PASTEL, EARTH & CUSTOM PICKER */
     .color-header { width: 100%; display: flex; justify-content: space-between; align-items: center; }
     .active-hex-tag {
       font-size: 0.72rem; font-weight: 800; color: var(--maroon);
@@ -277,8 +245,8 @@
   <section id="landing-page" class="landing-wrapper">
     <div class="welcome-stage">
       <picture>
-        <source media="(max-width: 768px)" srcset="welcome-mobile.jpg">
-        <img src="welcome-desktop.jpg" alt="KlikOpO Welcome" class="welcome-bg-img">
+        <source media="(max-width: 768px)" srcset="welcome-mobile.jpg?v=2">
+        <img src="welcome-desktop.jpg?v=2" alt="KlikOpO Welcome" class="welcome-bg-img">
       </picture>
       <button id="enter-app-btn" class="invisible-start-btn" aria-label="Mulai Foto Sekarang"></button>
     </div>
@@ -373,28 +341,24 @@
             </div>
           </div>
 
-          <!-- PALET WARNA COQUETTE, PASTEL, BUMI + CUSTOM IBISPAINT -->
+          <!-- PALET WARNA COQUETTE, PASTEL, BUMI + CUSTOM PICKER -->
           <div class="control-row color-row">
             <div class="color-header">
               <label>5. Warna Dasar Frame:</label>
               <span id="active-hex-label" class="active-hex-tag">Putih (#FFFFFF)</span>
             </div>
             <div class="color-swatches">
-              <!-- Netral & Coquette Pink -->
               <span class="swatch active" data-color="#ffffff" data-name="Putih" style="background:#ffffff;" title="Putih"></span>
               <span class="swatch" data-color="#fff8f0" data-name="Milk Cream" style="background:#fff8f0;" title="Milk Cream"></span>
               <span class="swatch" data-color="#fce4ec" data-name="Coquette Blush" style="background:#fce4ec;" title="Coquette Blush"></span>
               <span class="swatch" data-color="#f8bbd0" data-name="Ribbon Pink" style="background:#f8bbd0;" title="Ribbon Pink"></span>
               <span class="swatch" data-color="#f48fb1" data-name="Strawberry Milk" style="background:#f48fb1;" title="Strawberry Milk"></span>
-              <!-- Kuning Pastel & Butter -->
               <span class="swatch" data-color="#fff5ba" data-name="Kuning Pastel" style="background:#fff5ba;" title="Kuning Pastel"></span>
               <span class="swatch" data-color="#ffecb3" data-name="Butter Vanilla" style="background:#ffecb3;" title="Butter Vanilla"></span>
               <span class="swatch" data-color="#ffe0b2" data-name="Peach Sorbet" style="background:#ffe0b2;" title="Peach Sorbet"></span>
-              <!-- Pastel Dingin & Lilac -->
               <span class="swatch" data-color="#e0f2f1" data-name="Mint Pastel" style="background:#e0f2f1;" title="Mint Pastel"></span>
               <span class="swatch" data-color="#dceefb" data-name="Baby Blue" style="background:#dceefb;" title="Baby Blue"></span>
               <span class="swatch" data-color="#ede7f6" data-name="Lavender Mist" style="background:#ede7f6;" title="Lavender Mist"></span>
-              <!-- Earth Tone / Bumi -->
               <span class="swatch" data-color="#e8dcc8" data-name="Oat Latte" style="background:#e8dcc8;" title="Oat Latte"></span>
               <span class="swatch" data-color="#d5e0d0" data-name="Matcha Sage" style="background:#d5e0d0;" title="Matcha Sage"></span>
               <span class="swatch" data-color="#d7b89c" data-name="Warm Biscuit" style="background:#d7b89c;" title="Warm Biscuit"></span>
@@ -403,8 +367,7 @@
               <span class="swatch" data-color="#800020" data-name="Maroon" style="background:#800020;" title="Maroon"></span>
               <span class="swatch" data-color="#1f1f1f" data-name="Hitam" style="background:#1f1f1f;" title="Hitam"></span>
 
-              <!-- Custom Color Wheel ala ibisPaint -->
-              <label class="custom-color-wrap" title="Pilih warna bebas seperti ibisPaint">
+              <label class="custom-color-wrap" title="Pilih warna bebas">
                 <span>Custom</span>
                 <input type="color" id="custom-color-picker" value="#fff5ba">
               </label>
@@ -524,7 +487,7 @@
 
     currentDateSpan.textContent = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit', year: '2-digit' });
 
-    // 1. WELCOMING, FULLSCREEN DENGAN TARIK KE ATAS / SENTUH & INPUT NAMA
+    // 1. WELCOMING, FULLSCREEN (SENTUH / TARIK KE ATAS) & INPUT NAMA
     function enterFullScreenMode() {
       const el = document.documentElement;
       if (!document.fullscreenElement && !document.webkitFullscreenElement) {
@@ -542,19 +505,8 @@
       userNameInput.focus();
     }
 
-    let touchStartY = 0;
-    landingPage.addEventListener('touchstart', (e) => {
-      touchStartY = e.touches[0].clientY;
-    }, { passive: true });
-
-    landingPage.addEventListener('touchend', (e) => {
-      const touchEndY = e.changedTouches[0].clientY;
-      // Tarik ke atas (swipe up) atau sentuh layar untuk masuk mode fullscreen
-      if (touchStartY - touchEndY > 25 || Math.abs(touchStartY - touchEndY) < 10) {
-        enterFullScreenMode();
-      }
-    }, { passive: true });
-
+    landingPage.addEventListener('touchend', enterFullScreenMode, { passive: true });
+    landingPage.addEventListener('click', enterFullScreenMode);
     document.getElementById('enter-app-btn').addEventListener('click', openNameModal);
 
     window.addEventListener('keydown', (e) => {
@@ -631,7 +583,7 @@
       });
     });
 
-    // 3. DATABASE FRAME & UKURAN KANVAS SESUAI DESAIN CANVA (600px lebar)
+    // 3. DATABASE FRAME & UKURAN KANVAS
     const FRAME_DATABASE = {
       '3-vert': [
         { name: 'Polos (Warna Otomatis)', file: 'none', cat: 'all' },
@@ -774,7 +726,7 @@
       updateFrameDisplay();
     });
 
-    // 4. WARNA PASTEL, COQUETTE, EARTH & CUSTOM COLOR PICKER (OTOMATIS KONTRAS TEKS)
+    // 4. WARNA PASTEL, COQUETTE, EARTH & CUSTOM COLOR PICKER
     function getContrastTextColor(hex) {
       const clean = hex.replace('#', '');
       const r = parseInt(clean.substring(0, 2), 16);
@@ -849,7 +801,7 @@
     renderSlots();
     layoutSelect.addEventListener('change', renderSlots);
 
-    // 5. PILIH TIMER (3s / 5s) + COUNTDOWN DENGAN TOMBOL JEDA (PAUSE/RESUME)
+    // 5. PILIH TIMER (3s / 5s) + COUNTDOWN DENGAN TOMBOL JEDA
     document.querySelectorAll('.timer-pill').forEach(pill => {
       pill.addEventListener('click', () => {
         document.querySelectorAll('.timer-pill').forEach(p => p.classList.remove('active'));
