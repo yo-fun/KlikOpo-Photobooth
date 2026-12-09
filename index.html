@@ -27,92 +27,36 @@
       align-items: center;
       overflow-x: hidden;
     }
-    body.app-active {
-      background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-dark) 100%);
-      padding: 16px;
-    }
+    body.app-active { padding: 16px; }
     .hidden { display: none !important; }
 
     /* 1. LANDING PAGE */
     .landing-wrapper {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      background: #fdf6f7;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      overflow: hidden;
-      z-index: 10;
+      position: fixed; inset: 0; width: 100vw; height: 100vh; background: #fdf6f7;
+      display: flex; justify-content: center; align-items: center; overflow: hidden; z-index: 10;
     }
     .welcome-stage {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      max-width: calc(100vh * (16 / 9));
-      max-height: calc(100vw * (9 / 16));
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      position: relative; width: 100%; height: 100%;
+      max-width: calc(100vh * (16 / 9)); max-height: calc(100vw * (9 / 16));
+      display: flex; justify-content: center; align-items: center;
     }
-    .welcome-bg-img {
-      width: 100%;
-      height: 100%;
-      object-fit: fill;
-      display: block;
-      user-select: none;
-    }
+    .welcome-bg-img { width: 100%; height: 100%; object-fit: fill; display: block; user-select: none; }
 
-    /* TOMBOL MULAI FOTO SEKARANG (DIBUAT LANGSUNG DI KODE) */
     .start-cta-btn {
-      position: absolute;
-      left: 50%;
-      bottom: 6.5%;
-      transform: translateX(-50%);
-      background: var(--maroon);
-      color: #ffffff;
-      border: none;
-      border-radius: 999px;
-      padding: 15px 38px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      white-space: nowrap;
-      cursor: pointer;
-      z-index: 20;
-      box-shadow: 0 8px 22px rgba(128, 0, 32, 0.32);
-      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      position: absolute; left: 50%; bottom: 6.5%; transform: translateX(-50%);
+      background: var(--maroon); color: #fff; border: none; border-radius: 999px;
+      padding: 15px 38px; font-size: 1.05rem; font-weight: 800; letter-spacing: 0.3px;
+      white-space: nowrap; cursor: pointer; z-index: 20;
+      box-shadow: 0 8px 22px rgba(128, 0, 32, 0.32); transition: transform 0.15s ease;
     }
-    .start-cta-btn:hover {
-      background: var(--maroon-dark);
-      box-shadow: 0 10px 26px rgba(92, 0, 23, 0.4);
-    }
-    .start-cta-btn:active {
-      transform: translateX(-50%) scale(0.96);
-    }
+    .start-cta-btn:active { transform: translateX(-50%) scale(0.96); }
 
     @media (max-width: 768px) {
-      .welcome-stage {
-        position: relative;
-        left: 0;
-        top: 0;
-        width: 100%;
-        height: 100%;
-        max-width: none;
-        max-height: none;
-      }
-      .start-cta-btn {
-        bottom: 13.5%;
-        width: 68%;
-        max-width: 290px;
-        padding: 14px 20px;
-        font-size: 1rem;
-        text-align: center;
-      }
+      .welcome-stage { max-width: none; max-height: none; }
+      .start-cta-btn { bottom: 13.5%; width: 68%; max-width: 290px; padding: 14px 20px; font-size: 1rem; text-align: center; }
     }
 
-    /* 2. MODAL INPUT NAMA & QR */
+    /* 2. MODAL */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(60, 0, 15, 0.88);
       backdrop-filter: blur(8px); z-index: 999;
@@ -140,7 +84,7 @@
     .user-greeting { background: var(--pink-soft); padding: 6px 14px; border-radius: 50px; color: var(--maroon); font-weight: 700; font-size: 0.85rem; border: 1px solid var(--maroon); }
     .main-grid { display: flex; gap: 28px; flex-wrap: wrap; justify-content: center; }
 
-    /* PANEL KIRI: KAMERA & PENGATURAN */
+    /* PANEL KIRI */
     .left-panel { flex: 1.2; min-width: 310px; display: flex; flex-direction: column; align-items: center; }
     .video-wrapper {
       position: relative; width: 100%; max-width: 460px; aspect-ratio: 4/3;
@@ -174,59 +118,44 @@
     .control-row label { font-size: 0.85rem; font-weight: 700; color: var(--maroon); }
     select { padding: 7px 10px; border-radius: 8px; border: 1.5px solid var(--maroon); background: #fff; font-size: 0.85rem; font-weight: 600; color: var(--text-main); outline: none; max-width: 215px; }
 
-    /* TIMER PILLS */
     .timer-options { display: flex; gap: 6px; }
     .timer-pill {
       padding: 6px 13px; border-radius: 999px; border: 1.5px solid var(--maroon);
-      background: #fff; color: var(--maroon); font-size: 0.8rem; font-weight: 700; cursor: pointer; transition: 0.15s;
+      background: #fff; color: var(--maroon); font-size: 0.8rem; font-weight: 700; cursor: pointer;
     }
     .timer-pill.active { background: var(--maroon); color: #fff; }
     .timer-pill:disabled { opacity: 0.5; cursor: not-allowed; }
 
-    /* PALET WARNA COQUETTE, PASTEL, EARTH & CUSTOM PICKER */
+    /* PALET WARNA RINGKAS + CUSTOM */
     .color-header { width: 100%; display: flex; justify-content: space-between; align-items: center; }
-    .active-hex-tag {
-      font-size: 0.72rem; font-weight: 800; color: var(--maroon);
-      background: #fff; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--pink-accent);
-    }
-    .color-swatches { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; width: 100%; }
-    .swatch {
-      width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.16);
-      cursor: pointer; transition: 0.18s; flex-shrink: 0;
-    }
-    .swatch:hover { transform: scale(1.12); }
-    .swatch.active { border: 3px solid var(--maroon); transform: scale(1.16); box-shadow: 0 0 0 2px #fff; }
+    .active-hex-tag { font-size: 0.72rem; font-weight: 800; color: var(--maroon); background: #fff; padding: 2px 8px; border-radius: 6px; border: 1px solid var(--pink-accent); }
+    .color-swatches { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; width: 100%; }
+    .swatch { width: 25px; height: 25px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.16); cursor: pointer; flex-shrink: 0; }
+    .swatch.active { border: 3px solid var(--maroon); transform: scale(1.15); box-shadow: 0 0 0 2px #fff; }
 
     .custom-color-wrap {
       position: relative; display: inline-flex; align-items: center; gap: 5px;
       padding: 3px 10px; border-radius: 999px; border: 1.5px solid var(--maroon);
       background: conic-gradient(from 90deg, #ff9aa2, #ffdac1, #fff5ba, #b5ead7, #c7ceea, #ff9aa2);
       cursor: pointer; font-size: 0.72rem; font-weight: 800; color: #2d1e22;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
     }
-    .custom-color-wrap input[type="color"] {
-      position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
-    }
+    .custom-color-wrap input[type="color"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 
     .btn-row { display: flex; gap: 8px; width: 100%; margin-top: 4px; }
-    .btn { width: 100%; padding: 13px 10px; border: none; border-radius: 12px; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: 0.2s; }
+    .btn { width: 100%; padding: 13px 10px; border: none; border-radius: 12px; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
     .primary-btn { background: var(--maroon); color: #fff; }
-    .primary-btn:hover { background: var(--maroon-dark); }
     .pause-btn { background: #f59e0b; color: #fff; max-width: 120px; }
     .pause-btn.paused { background: #16a34a; color: #fff; }
     .outline-btn { background: var(--pink-soft); color: var(--maroon); border: 2px solid var(--maroon); }
     .success-btn { background: var(--maroon-dark); color: #fff; }
     .btn:disabled { background: #e0d6d8; color: #9c8f92; border-color: #e0d6d8; cursor: not-allowed; }
 
-    /* PANEL KANAN: PHOTO STRIP, FRAME & STIKER */
+    /* PANEL KANAN */
     .right-panel { flex: 1; min-width: 280px; display: flex; flex-direction: column; align-items: center; }
     .right-panel h3 { color: var(--maroon); font-size: 1.05rem; margin-bottom: 10px; }
 
     .category-tabs { display: flex; gap: 5px; flex-wrap: wrap; justify-content: center; margin-bottom: 12px; max-width: 270px; }
-    .cat-tab {
-      background: var(--pink-soft); color: var(--maroon); border: 1px solid var(--maroon);
-      padding: 4px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
-    }
+    .cat-tab { background: var(--pink-soft); color: var(--maroon); border: 1px solid var(--maroon); padding: 4px 10px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
     .cat-tab.active { background: var(--maroon); color: #fff; }
 
     .photostrip-frame {
@@ -252,21 +181,17 @@
     .shape-pill .photo-slot { border-radius: 36px; }
 
     .photo-slot img.captured-img,
-    .photo-slot video.live-slot-video {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
+    .photo-slot video.live-slot-video { width: 100%; height: 100%; object-fit: cover; display: block; }
     .slot-badge {
       position: absolute; top: 5px; left: 7px; z-index: 8;
       background: rgba(128, 0, 32, 0.75); color: #fff;
-      font-size: 0.55rem; font-weight: 800; padding: 1px 6px; border-radius: 8px;
-      pointer-events: none;
+      font-size: 0.55rem; font-weight: 800; padding: 1px 6px; border-radius: 8px; pointer-events: none;
     }
 
     #sticker-layer { position: absolute; inset: 0; z-index: 15; overflow: hidden; pointer-events: none; }
     .draggable-sticker {
       position: absolute; cursor: grab; pointer-events: auto;
-      touch-action: none; user-select: none;
-      display: inline-flex; flex-direction: column; align-items: center;
+      touch-action: none; user-select: none; display: inline-flex; flex-direction: column; align-items: center;
     }
     .sticker-emoji { font-size: var(--sticker-size, 26px); filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25)); line-height: 1; }
     .sticker-controls {
@@ -290,12 +215,11 @@
 
     .emoji-bar {
       width: 215px; margin-top: 10px; background: #fff8f9; border: 1.5px solid var(--pink-accent);
-      border-radius: 12px; padding: 8px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      border-radius: 12px; padding: 8px; text-align: center;
     }
     .emoji-bar-title { font-size: 0.72rem; font-weight: 800; color: var(--maroon); margin-bottom: 6px; display: block; }
     .emoji-list { display: flex; justify-content: center; gap: 5px; flex-wrap: wrap; }
-    .emoji-btn { background: none; border: none; font-size: 1.25rem; cursor: pointer; padding: 2px; transition: 0.15s; }
-    .emoji-btn:hover { transform: scale(1.25); }
+    .emoji-btn { background: none; border: none; font-size: 1.25rem; cursor: pointer; padding: 2px; }
     .clear-sticker-btn { font-size: 0.68rem; color: #b00020; background: none; border: none; text-decoration: underline; cursor: pointer; margin-top: 6px; display: inline-block; font-weight: 600; }
 
     .action-buttons { width: 215px; display: flex; flex-direction: column; gap: 7px; margin-top: 10px; }
@@ -308,8 +232,8 @@
   <section id="landing-page" class="landing-wrapper">
     <div class="welcome-stage">
       <picture>
-        <source media="(max-width: 768px)" srcset="welcome-mobile.jpg?v=4">
-        <img src="welcome-desktop.jpg?v=4" alt="KlikOpO Welcome" class="welcome-bg-img">
+        <source media="(max-width: 768px)" srcset="welcome-mobile.jpg?v=5">
+        <img src="welcome-desktop.jpg?v=5" alt="KlikOpO Welcome" class="welcome-bg-img">
       </picture>
       <button id="enter-app-btn" class="start-cta-btn">Mulai Foto Sekarang</button>
     </div>
@@ -379,23 +303,33 @@
             </select>
           </div>
 
+          <!-- 20 PILIHAN FILTER WARNA -->
           <div class="control-row">
-            <label for="filter-select">3. Filter Warna:</label>
+            <label for="filter-select">3. Filter Warna (20):</label>
             <select id="filter-select">
-              <option value="none">Normal</option>
-              <option value="grayscale(100%)">B&W Klasik</option>
-              <option value="sepia(80%)">Sepia</option>
-              <option value="contrast(125%) brightness(110%)">Bright Pop</option>
-              <option value="brightness(110%) saturate(130%) sepia(20%)">Warm Aesthetic</option>
-              <option value="blur(0.4px) brightness(115%) contrast(92%)">Soft Glow</option>
-              <option value="brightness(125%) contrast(105%) saturate(110%)">Cerah Korea</option>
-              <option value="sepia(45%) contrast(115%) brightness(95%)">Vintage Jadul</option>
-              <option value="brightness(105%) hue-rotate(15deg) saturate(95%)">Cool Tone</option>
-              <option value="contrast(135%) brightness(105%) saturate(120%)">Vibrant Tajam</option>
+              <option value="none">Normal (Original)</option>
+              <option value="brightness(122%) contrast(104%) saturate(108%)">Cerah Korea</option>
+              <option value="brightness(128%) contrast(96%) saturate(95%)">Milky White</option>
+              <option value="blur(0.45px) brightness(116%) contrast(92%)">Soft Glow</option>
+              <option value="blur(0.6px) brightness(120%) contrast(88%) saturate(112%)">Dreamy Angel</option>
+              <option value="brightness(112%) contrast(106%) saturate(125%) hue-rotate(-8deg)">Rosy Pink</option>
+              <option value="brightness(110%) saturate(135%) sepia(18%)">Peach Sorbet</option>
+              <option value="brightness(110%) saturate(130%) sepia(22%)">Warm Aesthetic</option>
+              <option value="brightness(106%) contrast(112%) saturate(125%) sepia(32%)">Golden Hour</option>
+              <option value="sepia(35%) contrast(114%) brightness(102%) saturate(110%)">Kodak Gold Film</option>
+              <option value="sepia(48%) contrast(115%) brightness(95%)">Vintage Jadul</option>
+              <option value="sepia(80%) contrast(105%)">Classic Sepia</option>
+              <option value="contrast(125%) brightness(110%) saturate(115%)">Bright Pop</option>
+              <option value="contrast(138%) brightness(105%) saturate(130%)">Vibrant Tajam</option>
+              <option value="brightness(106%) hue-rotate(15deg) saturate(95%)">Cool Tone</option>
+              <option value="brightness(108%) contrast(108%) hue-rotate(25deg) saturate(105%)">Arctic Blue</option>
+              <option value="brightness(105%) contrast(112%) saturate(115%) hue-rotate(-18deg)">Lavender Mist</option>
+              <option value="contrast(118%) brightness(92%) saturate(85%) sepia(15%)">Moody Indie</option>
+              <option value="grayscale(100%) contrast(112%) brightness(105%)">B&W Klasik</option>
+              <option value="grayscale(100%) contrast(145%) brightness(96%)">B&W Noir Dramatis</option>
             </select>
           </div>
 
-          <!-- PILIHAN COUNTDOWN 3s / 5s -->
           <div class="control-row">
             <label>4. Durasi Countdown:</label>
             <div class="timer-options">
@@ -404,7 +338,7 @@
             </div>
           </div>
 
-          <!-- PALET WARNA COQUETTE, PASTEL, BUMI + CUSTOM PICKER -->
+          <!-- 10 WARNA INTI + CUSTOM PICKER -->
           <div class="control-row color-row">
             <div class="color-header">
               <label>5. Warna Dasar Frame:</label>
@@ -413,20 +347,13 @@
             <div class="color-swatches">
               <span class="swatch active" data-color="#ffffff" data-name="Putih" style="background:#ffffff;" title="Putih"></span>
               <span class="swatch" data-color="#fff8f0" data-name="Milk Cream" style="background:#fff8f0;" title="Milk Cream"></span>
-              <span class="swatch" data-color="#fce4ec" data-name="Coquette Blush" style="background:#fce4ec;" title="Coquette Blush"></span>
+              <span class="swatch" data-color="#fce4ec" data-name="Coquette Pink" style="background:#fce4ec;" title="Coquette Pink"></span>
               <span class="swatch" data-color="#f8bbd0" data-name="Ribbon Pink" style="background:#f8bbd0;" title="Ribbon Pink"></span>
-              <span class="swatch" data-color="#f48fb1" data-name="Strawberry Milk" style="background:#f48fb1;" title="Strawberry Milk"></span>
               <span class="swatch" data-color="#fff5ba" data-name="Kuning Pastel" style="background:#fff5ba;" title="Kuning Pastel"></span>
-              <span class="swatch" data-color="#ffecb3" data-name="Butter Vanilla" style="background:#ffecb3;" title="Butter Vanilla"></span>
-              <span class="swatch" data-color="#ffe0b2" data-name="Peach Sorbet" style="background:#ffe0b2;" title="Peach Sorbet"></span>
               <span class="swatch" data-color="#e0f2f1" data-name="Mint Pastel" style="background:#e0f2f1;" title="Mint Pastel"></span>
               <span class="swatch" data-color="#dceefb" data-name="Baby Blue" style="background:#dceefb;" title="Baby Blue"></span>
-              <span class="swatch" data-color="#ede7f6" data-name="Lavender Mist" style="background:#ede7f6;" title="Lavender Mist"></span>
-              <span class="swatch" data-color="#e8dcc8" data-name="Oat Latte" style="background:#e8dcc8;" title="Oat Latte"></span>
-              <span class="swatch" data-color="#d5e0d0" data-name="Matcha Sage" style="background:#d5e0d0;" title="Matcha Sage"></span>
+              <span class="swatch" data-color="#ede7f6" data-name="Lavender" style="background:#ede7f6;" title="Lavender"></span>
               <span class="swatch" data-color="#d7b89c" data-name="Warm Biscuit" style="background:#d7b89c;" title="Warm Biscuit"></span>
-              <span class="swatch" data-color="#c98a76" data-name="Soft Terracotta" style="background:#c98a76;" title="Soft Terracotta"></span>
-              <span class="swatch" data-color="#6d4c41" data-name="Espresso Earth" style="background:#6d4c41;" title="Espresso Earth"></span>
               <span class="swatch" data-color="#800020" data-name="Maroon" style="background:#800020;" title="Maroon"></span>
               <span class="swatch" data-color="#1f1f1f" data-name="Hitam" style="background:#1f1f1f;" title="Hitam"></span>
 
@@ -531,7 +458,6 @@
     const qrStatusText = document.getElementById('qr-status-text');
     const qrcodeBox = document.getElementById('qrcode-box');
     const hiddenCanvas = document.getElementById('hidden-canvas');
-
     const customColorPicker = document.getElementById('custom-color-picker');
     const activeHexLabel = document.getElementById('active-hex-label');
 
@@ -550,15 +476,12 @@
 
     currentDateSpan.textContent = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit', year: '2-digit' });
 
-    // 1. WELCOMING, FULLSCREEN (SENTUH / TARIK KE ATAS) & INPUT NAMA
+    // 1. WELCOMING, FULLSCREEN & INPUT NAMA
     function enterFullScreenMode() {
       const el = document.documentElement;
       if (!document.fullscreenElement && !document.webkitFullscreenElement) {
-        if (el.requestFullscreen) {
-          el.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
-        } else if (el.webkitRequestFullscreen) {
-          el.webkitRequestFullscreen();
-        }
+        if (el.requestFullscreen) el.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
       }
     }
 
@@ -596,22 +519,17 @@
 
     // 2. KAMERA, FILTER & LIVE PREVIEW DI DALAM STRIP
     function attachLiveVideoToOpenSlots() {
-      const slots = slotsContainer.querySelectorAll('.photo-slot');
-      slots.forEach((slot, idx) => {
+      slotsContainer.querySelectorAll('.photo-slot').forEach((slot, idx) => {
         if (!capturedPhotos[idx]) {
           let vid = slot.querySelector('video.live-slot-video');
           if (!vid) {
             slot.innerHTML = `<span class="slot-badge">Live ${idx + 1}</span>`;
             vid = document.createElement('video');
             vid.className = 'live-slot-video';
-            vid.autoplay = true;
-            vid.playsInline = true;
-            vid.muted = true;
+            vid.autoplay = vid.playsInline = vid.muted = true;
             slot.appendChild(vid);
           }
-          if (currentStream && vid.srcObject !== currentStream) {
-            vid.srcObject = currentStream;
-          }
+          if (currentStream && vid.srcObject !== currentStream) vid.srcObject = currentStream;
           vid.classList.toggle('mirror-mode', facingMode === 'user');
           vid.style.filter = filterSelect.value || 'none';
         }
@@ -650,12 +568,12 @@
     const FRAME_DATABASE = {
       '3-vert': [
         { name: 'Polos (Warna Otomatis)', file: 'none', cat: 'all' },
-        { name: '3V Keonho', file: 'frames/frame-3vert-keonho.png', cat: 'idol', yOffsets: [6, 7, 13] },
-        { name: '3V Chio', file: 'frames/frame-3vert-chio.png', cat: 'idol', yOffsets: [6, 7, 13] },
-        { name: '3V Jaehyun', file: 'frames/frame-3vert-jaehyun.png', cat: 'idol', yOffsets: [6, 7, 13] },
-        { name: '3V Mingyu', file: 'frames/frame-3vert-mingyu.png', cat: 'idol', yOffsets: [6, 7, 13] },
-        { name: '3V Mingyu 2', file: 'frames/frame-3vert-mingyu2.png', cat: 'idol', yOffsets: [6, 7, 13] },
-        { name: '3V Jake', file: 'frames/frame-3vert-jake.png', cat: 'idol', yOffsets: [6, 7, 13] },
+        { name: '3V Keonho', file: 'frames/frame-3vert-keonho.png', cat: 'idol' },
+        { name: '3V Chio', file: 'frames/frame-3vert-chio.png', cat: 'idol' },
+        { name: '3V Jaehyun', file: 'frames/frame-3vert-jaehyun.png', cat: 'idol' },
+        { name: '3V Mingyu', file: 'frames/frame-3vert-mingyu.png', cat: 'idol' },
+        { name: '3V Mingyu 2', file: 'frames/frame-3vert-mingyu2.png', cat: 'idol' },
+        { name: '3V Jake', file: 'frames/frame-3vert-jake.png', cat: 'idol' },
         { name: '3V Flower', file: 'frames/frame-3vert-flower.png', cat: 'flower' },
         { name: '3V Floral', file: 'frames/frame-3vert-floral.png', cat: 'flower' },
         { name: '3V Maroon', file: 'frames/frame-3vert-maroon.png', cat: 'maroon' },
@@ -680,9 +598,9 @@
       '2-vert': [
         { name: 'Polos (Warna Otomatis)', file: 'none', cat: 'all' },
         { name: '2V Flower', file: 'frames/frame-2vert-flower.png', cat: 'flower' },
-        { name: '2V Ryul', file: 'frames/frame-2vert-ryul.png', cat: 'idol', yOffsets: [6, 13] },
-        { name: '2V Haruto', file: 'frames/frame-2vert-haruto.png', cat: 'idol', yOffsets: [6, 13] },
-        { name: '2V Ryul 2', file: 'frames/frame-2vert-ryul2.png', cat: 'idol', yOffsets: [6, 13] },
+        { name: '2V Ryul', file: 'frames/frame-2vert-ryul.png', cat: 'idol' },
+        { name: '2V Haruto', file: 'frames/frame-2vert-haruto.png', cat: 'idol' },
+        { name: '2V Ryul 2', file: 'frames/frame-2vert-ryul2.png', cat: 'idol' },
         { name: '2V Maroon', file: 'frames/frame-2vert-maroon.png', cat: 'maroon' }
       ],
       '1-single': [
@@ -698,11 +616,11 @@
     };
 
     const LAYOUT_CONFIGS = {
-      '1-single': { totalPhotos: 1, cols: 1, exportW: 600, exportH: 548 },
-      '2-vert':   { totalPhotos: 2, cols: 1, exportW: 600, exportH: 965 },
-      '3-vert':   { totalPhotos: 3, cols: 1, exportW: 600, exportH: 1383 },
-      '4-vert':   { totalPhotos: 4, cols: 1, exportW: 600, exportH: 1790 },
-      '2x2':      { totalPhotos: 4, cols: 2, exportW: 600, exportH: 553 }
+      '1-single': { totalPhotos: 1, exportW: 600, exportH: 548, idolYOffsets: [0] },
+      '2-vert':   { totalPhotos: 2, exportW: 600, exportH: 965, idolYOffsets: [6, 13] },
+      '3-vert':   { totalPhotos: 3, exportW: 600, exportH: 1383, idolYOffsets: [6, 7, 13] },
+      '4-vert':   { totalPhotos: 4, exportW: 600, exportH: 1790, idolYOffsets: [0, 0, 0, 0] },
+      '2x2':      { totalPhotos: 4, exportW: 600, exportH: 553, idolYOffsets: [0, 0, 0, 0] }
     };
 
     function getFilteredFrames() {
@@ -714,31 +632,21 @@
 
     function applyIdolClippingOverlays() {
       document.querySelectorAll('.slot-frame-clip').forEach(el => el.remove());
-      const list = getFilteredFrames();
-      const currentFrame = list[currentFrameIndex];
+      const currentFrame = getFilteredFrames()[currentFrameIndex];
       if (!currentFrame || currentFrame.file === 'none' || currentFrame.cat !== 'idol') return;
 
       const activeFilter = filterSelect.value || 'none';
-      const slots = slotsContainer.querySelectorAll('.photo-slot');
-      slots.forEach((slot, idx) => {
-        const yOffset = Array.isArray(currentFrame.yOffsets)
-          ? (currentFrame.yOffsets[idx] ?? 0)
-          : (currentFrame.yOffset || 0);
+      const defaultOffsets = LAYOUT_CONFIGS[currentLayout].idolYOffsets || [];
 
+      slotsContainer.querySelectorAll('.photo-slot').forEach((slot, idx) => {
+        const yOffset = defaultOffsets[idx] ?? 0;
         const clipOverlay = document.createElement('img');
         clipOverlay.src = currentFrame.file;
         clipOverlay.className = 'slot-frame-clip';
         clipOverlay.style.cssText = `
-          position: absolute;
-          left: -${slot.offsetLeft}px;
-          top: ${-slot.offsetTop + yOffset}px;
-          width: ${photostripFrame.clientWidth}px;
-          height: ${photostripFrame.clientHeight}px;
-          max-width: none;
-          pointer-events: none;
-          z-index: 6;
-          object-fit: fill;
-          filter: ${activeFilter};
+          position: absolute; left: -${slot.offsetLeft}px; top: ${-slot.offsetTop + yOffset}px;
+          width: ${photostripFrame.clientWidth}px; height: ${photostripFrame.clientHeight}px;
+          max-width: none; pointer-events: none; z-index: 6; object-fit: fill; filter: ${activeFilter};
         `;
         slot.appendChild(clipOverlay);
       });
@@ -789,14 +697,13 @@
       updateFrameDisplay();
     });
 
-    // 4. WARNA PASTEL, COQUETTE, EARTH & CUSTOM COLOR PICKER
+    // 4. WARNA DASAR FRAME & CUSTOM PICKER
     function getContrastTextColor(hex) {
       const clean = hex.replace('#', '');
       const r = parseInt(clean.substring(0, 2), 16);
       const g = parseInt(clean.substring(2, 4), 16);
       const b = parseInt(clean.substring(4, 6), 16);
-      const luminance = (0.299 * r + 0.587 * g + 0.114 * b);
-      return luminance > 150 ? '#5C0017' : '#ffffff';
+      return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? '#5C0017' : '#ffffff';
     }
 
     function applyFrameBackgroundColor(hexColor, labelName = 'Custom') {
@@ -805,9 +712,7 @@
       photostripFrame.style.backgroundColor = currentBgColor;
       stripFooter.querySelectorAll('span').forEach(sp => {
         sp.style.color = currentTextColor;
-        sp.style.textShadow = currentTextColor === '#ffffff'
-          ? '0 1px 4px rgba(0,0,0,0.6)'
-          : '0 0 4px rgba(255,255,255,0.75)';
+        sp.style.textShadow = currentTextColor === '#ffffff' ? '0 1px 4px rgba(0,0,0,0.6)' : '0 0 4px rgba(255,255,255,0.75)';
       });
       activeHexLabel.textContent = `${labelName} (${hexColor.toUpperCase()})`;
     }
@@ -816,10 +721,8 @@
       swatch.addEventListener('click', () => {
         document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
         swatch.classList.add('active');
-        const hex = swatch.dataset.color;
-        const name = swatch.dataset.name || 'Warna';
-        customColorPicker.value = hex;
-        applyFrameBackgroundColor(hex, name);
+        customColorPicker.value = swatch.dataset.color;
+        applyFrameBackgroundColor(swatch.dataset.color, swatch.dataset.name || 'Warna');
       });
     });
 
@@ -831,15 +734,11 @@
     shapeSelect.addEventListener('change', (e) => {
       currentShape = e.target.value;
       photostripFrame.className = `photostrip-frame layout-${currentLayout} ${currentShape}`;
-      const list = getFilteredFrames();
-      if (list[currentFrameIndex]?.file !== 'none') {
-        photostripFrame.classList.add('has-custom-frame');
-      }
+      if (getFilteredFrames()[currentFrameIndex]?.file !== 'none') photostripFrame.classList.add('has-custom-frame');
     });
 
     function setDownloadButtonsState(enabled) {
-      downloadBtn.disabled = !enabled;
-      qrDownloadBtn.disabled = !enabled;
+      downloadBtn.disabled = qrDownloadBtn.disabled = !enabled;
     }
 
     function renderSlots() {
@@ -864,7 +763,7 @@
     renderSlots();
     layoutSelect.addEventListener('change', renderSlots);
 
-    // 5. PILIH TIMER (3s / 5s) + COUNTDOWN DENGAN TOMBOL JEDA
+    // 5. TIMER & COUNTDOWN DENGAN JEDA
     document.querySelectorAll('.timer-pill').forEach(pill => {
       pill.addEventListener('click', () => {
         document.querySelectorAll('.timer-pill').forEach(p => p.classList.remove('active'));
@@ -875,30 +774,20 @@
 
     pauseBtn.addEventListener('click', () => {
       isPaused = !isPaused;
-      if (isPaused) {
-        pauseBtn.textContent = 'Lanjut';
-        pauseBtn.classList.add('paused');
-        countdownSubtext.textContent = 'Dijeda — klik "Lanjut" jika pose siap!';
-      } else {
-        pauseBtn.textContent = 'Jeda';
-        pauseBtn.classList.remove('paused');
-        countdownSubtext.textContent = 'Lanjut hitung mundur...';
-      }
+      pauseBtn.textContent = isPaused ? 'Lanjut' : 'Jeda';
+      pauseBtn.classList.toggle('paused', isPaused);
+      countdownSubtext.textContent = isPaused ? 'Dijeda — klik "Lanjut" jika pose siap!' : 'Lanjut hitung mundur...';
     });
 
     function waitWithPauseSupport(ms) {
       return new Promise(resolve => {
         let elapsed = 0;
-        const step = 100;
         const timer = setInterval(() => {
           if (!isPaused) {
-            elapsed += step;
-            if (elapsed >= ms) {
-              clearInterval(timer);
-              resolve();
-            }
+            elapsed += 100;
+            if (elapsed >= ms) { clearInterval(timer); resolve(); }
           }
-        }, step);
+        }, 100);
       });
     }
 
@@ -907,9 +796,7 @@
         countdownOverlay.classList.remove('hidden');
         for (let count = seconds; count >= 1; count--) {
           countdownNumber.textContent = count;
-          if (!isPaused) {
-            countdownSubtext.textContent = `Foto ${photoNum} dari ${totalNum} — Tahan pose!`;
-          }
+          if (!isPaused) countdownSubtext.textContent = `Foto ${photoNum} dari ${totalNum} — Tahan pose!`;
           await waitWithPauseSupport(1000);
         }
         countdownOverlay.classList.add('hidden');
@@ -921,9 +808,7 @@
       const config = LAYOUT_CONFIGS[currentLayout];
       isPaused = false;
       pauseBtn.textContent = 'Jeda';
-      pauseBtn.classList.remove('paused');
-      pauseBtn.classList.remove('hidden');
-
+      pauseBtn.classList.remove('paused', 'hidden');
       startBtn.disabled = uploadBtn.disabled = layoutSelect.disabled = true;
       document.querySelectorAll('.timer-pill').forEach(p => p.disabled = true);
       setDownloadButtonsState(false);
@@ -933,9 +818,7 @@
       for (let i = 1; i <= config.totalPhotos; i++) {
         await runCountdown(countdownDuration, i, config.totalPhotos);
         captureToSlot(i);
-        if (i < config.totalPhotos) {
-          await waitWithPauseSupport(750);
-        }
+        if (i < config.totalPhotos) await waitWithPauseSupport(750);
       }
 
       isPaused = false;
@@ -952,10 +835,7 @@
       const ctx = canvas.getContext('2d');
 
       ctx.save();
-      if (facingMode === 'user') {
-        ctx.translate(canvas.width, 0);
-        ctx.scale(-1, 1);
-      }
+      if (facingMode === 'user') { ctx.translate(canvas.width, 0); ctx.scale(-1, 1); }
       ctx.filter = webcamElement.style.filter || 'none';
       ctx.drawImage(webcamElement, 0, 0, canvas.width, canvas.height);
       ctx.restore();
@@ -986,10 +866,7 @@
       });
     }
 
-    uploadBtn.addEventListener('click', () => {
-      galleryInput.value = '';
-      galleryInput.click();
-    });
+    uploadBtn.addEventListener('click', () => { galleryInput.value = ''; galleryInput.click(); });
 
     galleryInput.addEventListener('change', async (e) => {
       const files = Array.from(e.target.files);
@@ -1016,13 +893,8 @@
     });
 
     // 6. STIKER DRAG & RESIZE
-    document.querySelectorAll('.emoji-btn').forEach(btn => {
-      btn.addEventListener('click', () => addSticker(btn.textContent));
-    });
-
-    document.getElementById('clear-stickers-btn').addEventListener('click', () => {
-      stickerLayer.innerHTML = '';
-    });
+    document.querySelectorAll('.emoji-btn').forEach(btn => btn.addEventListener('click', () => addSticker(btn.textContent)));
+    document.getElementById('clear-stickers-btn').addEventListener('click', () => { stickerLayer.innerHTML = ''; });
 
     function addSticker(emojiChar) {
       const wrapper = document.createElement('div');
@@ -1034,33 +906,20 @@
       const controls = document.createElement('div');
       controls.className = 'sticker-controls';
 
-      const minusBtn = document.createElement('button');
-      minusBtn.className = 'resize-btn';
-      minusBtn.textContent = '-';
-      minusBtn.onclick = (e) => {
-        e.stopPropagation();
+      const makeBtn = (txt, fn) => {
+        const b = document.createElement('button');
+        b.className = 'resize-btn';
+        b.textContent = txt;
+        b.onclick = (e) => { e.stopPropagation(); fn(); };
+        return b;
+      };
+
+      const changeSize = (delta) => {
         const curr = parseInt(wrapper.style.getPropertyValue('--sticker-size')) || 26;
-        wrapper.style.setProperty('--sticker-size', Math.max(14, curr - 4) + 'px');
+        wrapper.style.setProperty('--sticker-size', Math.min(64, Math.max(14, curr + delta)) + 'px');
       };
 
-      const plusBtn = document.createElement('button');
-      plusBtn.className = 'resize-btn';
-      plusBtn.textContent = '+';
-      plusBtn.onclick = (e) => {
-        e.stopPropagation();
-        const curr = parseInt(wrapper.style.getPropertyValue('--sticker-size')) || 26;
-        wrapper.style.setProperty('--sticker-size', Math.min(64, curr + 4) + 'px');
-      };
-
-      const delBtn = document.createElement('button');
-      delBtn.className = 'resize-btn';
-      delBtn.textContent = '×';
-      delBtn.onclick = (e) => {
-        e.stopPropagation();
-        wrapper.remove();
-      };
-
-      controls.append(minusBtn, plusBtn, delBtn);
+      controls.append(makeBtn('-', () => changeSize(-4)), makeBtn('+', () => changeSize(4)), makeBtn('×', () => wrapper.remove()));
 
       const span = document.createElement('span');
       span.className = 'sticker-emoji';
@@ -1072,27 +931,22 @@
       let isDragging = false, startX = 0, startY = 0, origX = 0, origY = 0;
       wrapper.addEventListener('pointerdown', (e) => {
         if (e.target.classList.contains('resize-btn')) return;
-        isDragging = true;
-        startX = e.clientX;
-        startY = e.clientY;
-        origX = parseFloat(wrapper.style.left) || 0;
-        origY = parseFloat(wrapper.style.top) || 0;
+        isDragging = true; startX = e.clientX; startY = e.clientY;
+        origX = parseFloat(wrapper.style.left) || 0; origY = parseFloat(wrapper.style.top) || 0;
         wrapper.setPointerCapture(e.pointerId);
       });
 
       wrapper.addEventListener('pointermove', (e) => {
         if (!isDragging) return;
         const rect = photostripFrame.getBoundingClientRect();
-        const newX = Math.max(0, Math.min(rect.width - 24, origX + (e.clientX - startX)));
-        const newY = Math.max(0, Math.min(rect.height - 24, origY + (e.clientY - startY)));
-        wrapper.style.left = newX + 'px';
-        wrapper.style.top = newY + 'px';
+        wrapper.style.left = Math.max(0, Math.min(rect.width - 24, origX + (e.clientX - startX))) + 'px';
+        wrapper.style.top = Math.max(0, Math.min(rect.height - 24, origY + (e.clientY - startY))) + 'px';
       });
 
       wrapper.addEventListener('pointerup', () => { isDragging = false; });
     }
 
-    // 7. RENDER FINAL PNG & QR DOWNLOAD KE GOOGLE DRIVE
+    // 7. RENDER FINAL PNG & QR DOWNLOAD
     function loadImageSafe(src) {
       return new Promise((resolve) => {
         const img = new Image();
@@ -1104,16 +958,10 @@
     }
 
     function drawImageCover(ctx, img, x, y, w, h) {
-      const imgRatio = img.width / img.height;
-      const boxRatio = w / h;
+      const imgRatio = img.width / img.height, boxRatio = w / h;
       let sx = 0, sy = 0, sw = img.width, sh = img.height;
-      if (imgRatio > boxRatio) {
-        sw = img.height * boxRatio;
-        sx = (img.width - sw) / 2;
-      } else {
-        sh = img.width / boxRatio;
-        sy = (img.height - sh) / 2;
-      }
+      if (imgRatio > boxRatio) { sw = img.height * boxRatio; sx = (img.width - sw) / 2; }
+      else { sh = img.width / boxRatio; sy = (img.height - sh) / 2; }
       ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
     }
 
@@ -1130,13 +978,10 @@
       ctx.fillStyle = currentBgColor;
       ctx.fillRect(0, 0, hiddenCanvas.width, hiddenCanvas.height);
 
-      let radiusPx = 16 * scaleX;
-      if (currentShape === 'shape-square') radiusPx = 2 * scaleX;
-      if (currentShape === 'shape-pill') radiusPx = 36 * scaleX;
-
-      const list = getFilteredFrames();
-      const activeFrame = list[currentFrameIndex];
+      const radiusPx = (currentShape === 'shape-square' ? 2 : currentShape === 'shape-pill' ? 36 : 16) * scaleX;
+      const activeFrame = getFilteredFrames()[currentFrameIndex];
       const frameImg = (activeFrame && activeFrame.file !== 'none') ? await loadImageSafe(activeFrame.file) : null;
+      const defaultOffsets = layoutCfg.idolYOffsets || [];
 
       const slotEls = slotsContainer.querySelectorAll('.photo-slot');
       for (let i = 0; i < slotEls.length; i++) {
@@ -1146,11 +991,7 @@
         const y = (slotRect.top - stripRect.top) * scaleY;
         const w = slotRect.width * scaleX;
         const h = slotRect.height * scaleY;
-
-        const rawYOffset = Array.isArray(activeFrame?.yOffsets)
-          ? (activeFrame.yOffsets[i] ?? 0)
-          : (activeFrame?.yOffset || 0);
-        const yOffsetScaled = rawYOffset * scaleY;
+        const yOffsetScaled = (defaultOffsets[i] ?? 0) * scaleY;
 
         const photoImg = await loadImageSafe(capturedPhotos[i]);
         if (photoImg) {
@@ -1173,17 +1014,12 @@
         ctx.drawImage(frameImg, 0, 0, hiddenCanvas.width, hiddenCanvas.height);
       }
 
-      const stickers = stickerLayer.querySelectorAll('.draggable-sticker');
-      stickers.forEach(st => {
+      stickerLayer.querySelectorAll('.draggable-sticker').forEach(st => {
         const stRect = st.getBoundingClientRect();
-        const sx = (stRect.left - stripRect.left) * scaleX;
-        const sy = (stRect.top - stripRect.top) * scaleY;
         const fontSize = (parseInt(st.style.getPropertyValue('--sticker-size')) || 26) * scaleX;
-        const emojiChar = st.querySelector('.sticker-emoji').textContent;
-
         ctx.font = `${fontSize}px "Plus Jakarta Sans", sans-serif`;
         ctx.textBaseline = 'top';
-        ctx.fillText(emojiChar, sx, sy);
+        ctx.fillText(st.querySelector('.sticker-emoji').textContent, (stRect.left - stripRect.left) * scaleX, (stRect.top - stripRect.top) * scaleY);
       });
 
       ctx.fillStyle = currentTextColor;
@@ -1199,10 +1035,9 @@
     downloadBtn.addEventListener('click', async () => {
       downloadBtn.disabled = true;
       downloadBtn.textContent = 'Memproses...';
-      const dataUrl = await generateFinalStripDataURL();
       const link = document.createElement('a');
       link.download = `KlikOpO-${currentUser || 'foto'}-${Date.now()}.png`;
-      link.href = dataUrl;
+      link.href = await generateFinalStripDataURL();
       link.click();
       downloadBtn.textContent = 'Download PNG';
       downloadBtn.disabled = false;
@@ -1214,21 +1049,13 @@
       qrStatusText.textContent = 'Mengunggah foto ke Google Drive...';
 
       const dataUrl = await generateFinalStripDataURL();
-      const base64Only = dataUrl.split(',')[1];
       const fileName = `KlikOpO-${currentUser || 'foto'}-${Date.now()}.png`;
 
       try {
         const res = await fetch(GOOGLE_SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            nama: currentUser,
-            name: currentUser,
-            filename: fileName,
-            image: dataUrl,
-            photo: dataUrl,
-            base64: base64Only
-          })
+          body: JSON.stringify({ nama: currentUser, filename: fileName, image: dataUrl })
         });
 
         const textRes = await res.text();
@@ -1249,9 +1076,7 @@
       }
     });
 
-    document.getElementById('close-qr-btn').addEventListener('click', () => {
-      qrModal.classList.add('hidden');
-    });
+    document.getElementById('close-qr-btn').addEventListener('click', () => qrModal.classList.add('hidden'));
   </script>
 </body>
 </html>
