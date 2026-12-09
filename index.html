@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#fdf6f7">
   <title>KlikOpO - Web Photobooth</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -44,9 +47,9 @@
         max-height: none;
       }
       .invisible-start-btn {
-        top: 86.8%;
-        width: 65%;
-        height: 7.2%;
+        top: 86.2%;
+        width: 66%;
+        height: 7.5%;
       }
     }
 
@@ -493,10 +496,15 @@
 
     currentDateSpan.textContent = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit', year: '2-digit' });
 
-    // 1. WELCOMING & INPUT NAMA
+    // 1. WELCOMING, FULLSCREEN CHROME HP & INPUT NAMA
     function openNameModal() {
-      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-        document.documentElement.requestFullscreen().catch(() => {});
+      const el = document.documentElement;
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        if (el.requestFullscreen) {
+          el.requestFullscreen().catch(() => {});
+        } else if (el.webkitRequestFullscreen) {
+          el.webkitRequestFullscreen();
+        }
       }
       welcomeModal.classList.remove('hidden');
       userNameInput.focus();
