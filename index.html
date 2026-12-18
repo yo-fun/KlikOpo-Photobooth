@@ -284,7 +284,7 @@
 
         <div class="controls-box">
           <div class="control-row">
-            <label for="layout-select">1. Pilih Layout:</label>
+            <label for="layout-select">Pilih Layout:</label>
             <select id="layout-select">
               <option value="3-vert">3 Foto Vertical</option>
               <option value="4-vert">4 Foto Vertical</option>
@@ -295,7 +295,7 @@
           </div>
 
           <div class="control-row">
-            <label for="shape-select">2. Bentuk Sudut Foto:</label>
+            <label for="shape-select">Bentuk Sudut Foto:</label>
             <select id="shape-select">
               <option value="shape-rounded">Melengkung Aesthetic</option>
               <option value="shape-square">Kotak Persegi Klasik</option>
@@ -305,7 +305,7 @@
 
           <!-- 20 PILIHAN FILTER WARNA -->
           <div class="control-row">
-            <label for="filter-select">3. Filter Warna (20):</label>
+            <label for="filter-select">Filter Warna:</label>
             <select id="filter-select">
               <option value="none">Normal (Original)</option>
               <option value="brightness(122%) contrast(104%) saturate(108%)">Cerah Korea</option>
@@ -331,7 +331,7 @@
           </div>
 
           <div class="control-row">
-            <label>4. Durasi Countdown:</label>
+            <label>Durasi Countdown:</label>
             <div class="timer-options">
               <button type="button" class="timer-pill active" data-sec="3">3 Detik</button>
               <button type="button" class="timer-pill" data-sec="5">5 Detik</button>
@@ -341,7 +341,7 @@
           <!-- 10 WARNA INTI + CUSTOM PICKER -->
           <div class="control-row color-row">
             <div class="color-header">
-              <label>5. Warna Dasar Frame:</label>
+              <label>Warna Dasar Frame:</label>
               <span id="active-hex-label" class="active-hex-tag">Putih (#FFFFFF)</span>
             </div>
             <div class="color-swatches">
@@ -568,18 +568,43 @@
     const FRAME_DATABASE = {
       '3-vert': [
         { name: 'Polos (Warna Otomatis)', file: 'none', cat: 'all' },
-        { name: '3V Keonho', file: 'frames/frame-3vert-keonho.png', cat: 'idol' },
-        { name: '3V Chio', file: 'frames/frame-3vert-chio.png', cat: 'idol' },
-        { name: '3V Jaehyun', file: 'frames/frame-3vert-jaehyun.png', cat: 'idol' },
-        { name: '3V Mingyu', file: 'frames/frame-3vert-mingyu.png', cat: 'idol' },
-        { name: '3V Mingyu 2', file: 'frames/frame-3vert-mingyu2.png', cat: 'idol' },
-        { name: '3V Jake', file: 'frames/frame-3vert-jake.png', cat: 'idol' },
-        { name: '3V Flower', file: 'frames/frame-3vert-flower.png', cat: 'flower' },
-        { name: '3V Floral', file: 'frames/frame-3vert-floral.png', cat: 'flower' },
-        { name: '3V Maroon', file: 'frames/frame-3vert-maroon.png', cat: 'maroon' },
-        { name: '3V Vintage', file: 'frames/frame-3vert-vintage.png', cat: 'cute' },
-        { name: '3V Vintage 1', file: 'frames/frame-3vert-vintage1.png', cat: 'cute' },
-        { name: '3V Vintage 2', file: 'frames/frame-3vert-vintage2.png', cat: 'cute' }
+        { name: 'Keonho', file: 'frames/frame-3vert-keonho.png', cat: 'idol' },
+        { name: 'Zhao Lusi', file: 'frames/frame-3vert-zhaolusi.png', cat: 'idol' },
+        { name: 'Giselle', file: 'frames/frame-3vert-giselle.png', cat: 'idol' },
+        { name: 'NIngning', file: 'frames/frame-3vert-ningning.png', cat: 'idol' },
+        { name: 'Karina', file: 'frames/frame-3vert-karina.png', cat: 'idol' },
+        { name: 'Winter', file: 'frames/frame-3vert-winter.png', cat: 'idol' },
+        { name: 'GoYounjung', file: 'frames/frame-3vert-goyoujung.png', cat: 'idol' },
+        { name: 'Minjae', file: 'frames/frame-3vert-minjae.png', cat: 'idol' },
+        { name: 'Jaewon', file: 'frames/frame-3vert-jaewon.png', cat: 'idol' },
+        { name: 'Do', file: 'frames/frame-3vert-do.png', cat: 'idol' },
+        { name: 'Wonwoo', file: 'frames/frame-3vert-wonwoo.png', cat: 'idol' },
+        { name: 'Wonwoo1', file: 'frames/frame-3vert-wonwoo1.png', cat: 'idol' },
+        { name: 'Keonho1', file: 'frames/frame-3vert-keonho1.png', cat: 'idol' },
+        { name: 'Jaemin', file: 'frames/frame-3vert-jaemin.png', cat: 'idol' },
+        { name: 'AktorC', file: 'frames/frame-3vert-aktorC.png', cat: 'idol' },
+        { name: 'AktorK', file: 'frames/frame-3vert-aktorK.png', cat: 'idol' },
+        { name: 'Minkyu', file: 'frames/frame-3vert-minkyu.png', cat: 'idol' },
+        { name: 'Minkyu1', file: 'frames/frame-3vert-minkyu1.png', cat: 'idol' },
+        { name: 'Jaehyuk', file: 'frames/frame-3vert-jaehyuk.png', cat: 'idol' },
+        { name: 'Ohyul', file: 'frames/frame-3vert-ohyul.png', cat: 'idol' },
+        { name: 'Ohyul1', file: 'frames/frame-3vert-ohyul1.png', cat: 'idol' },
+        { name: 'James', file: 'frames/frame-3vert-james.png', cat: 'idol' },
+        { name: 'Jaehyun1', file: 'frames/frame-3vert-jaehyun1.png', cat: 'idol' },
+        { name: 'Seonghyeon', file: 'frames/frame-3vert-seonghyeon.png', cat: 'idol' },
+        { name: 'Martin', file: 'frames/frame-3vert-martin.png', cat: 'idol' },
+        { name: 'Martin1', file: 'frames/frame-3vert-martin1.png', cat: 'idol' },
+        { name: 'Chio', file: 'frames/frame-3vert-chio.png', cat: 'idol' },
+        { name: 'Jaehyun', file: 'frames/frame-3vert-jaehyun.png', cat: 'idol' },
+        { name: 'Mingyu', file: 'frames/frame-3vert-mingyu.png', cat: 'idol' },
+        { name: 'Mingyu 2', file: 'frames/frame-3vert-mingyu2.png', cat: 'idol' },
+        { name: 'Jake', file: 'frames/frame-3vert-jake.png', cat: 'idol' },
+        { name: 'Flower', file: 'frames/frame-3vert-flower.png', cat: 'flower' },
+        { name: 'Floral', file: 'frames/frame-3vert-floral.png', cat: 'flower' },
+        { name: 'Maroon', file: 'frames/frame-3vert-maroon.png', cat: 'maroon' },
+        { name: 'Vintage', file: 'frames/frame-3vert-vintage.png', cat: 'cute' },
+        { name: 'Vintage 1', file: 'frames/frame-3vert-vintage1.png', cat: 'cute' },
+        { name: 'Vintage 2', file: 'frames/frame-3vert-vintage2.png', cat: 'cute' }
       ],
       '4-vert': [
         { name: 'Polos (Warna Otomatis)', file: 'none', cat: 'all' },
@@ -601,7 +626,27 @@
         { name: '2V Ryul', file: 'frames/frame-2vert-ryul.png', cat: 'idol' },
         { name: '2V Haruto', file: 'frames/frame-2vert-haruto.png', cat: 'idol' },
         { name: '2V Ryul 2', file: 'frames/frame-2vert-ryul2.png', cat: 'idol' },
-        { name: '2V Maroon', file: 'frames/frame-2vert-maroon.png', cat: 'maroon' }
+        { name: 'Jeongwoo', file: 'frames/frame-2vert-jeongwoo.png', cat: 'idol' },
+        { name: 'Jeongwoo1', file: 'frames/frame-2vert-jeongwoo1.png', cat: 'idol' },
+        { name: 'Park Bogum', file: 'frames/frame-2vert-bogum.png', cat: 'idol' },
+        { name: 'Karina', file: 'frames/frame-2vert-karina.png', cat: 'idol' },
+        { name: 'Winter', file: 'frames/frame-2vert-winter.png', cat: 'idol' },
+        { name: 'Giselle', file: 'frames/frame-2vert-giselle.png', cat: 'idol' },
+        { name: 'Jaemin', file: 'frames/frame-2vert-jaemin.png', cat: 'idol' },
+        { name: 'Minkyu', file: 'frames/frame-2vert-minkyu.png', cat: 'idol' },
+        { name: 'Minkyu1', file: 'frames/frame-2vert-minkyu1.png', cat: 'idol' },
+        { name: 'Minkyu2', file: 'frames/frame-2vert-minkyu2.png', cat: 'idol' },
+        { name: 'James', file: 'frames/frame-2vert-james.png', cat: 'idol' },
+        { name: 'Haechan', file: 'frames/frame-2vert-haechan.png', cat: 'idol' },
+        { name: 'Woojin', file: 'frames/frame-2vert-woojin.png', cat: 'idol' },
+        { name: 'Louis', file: 'frames/frame-2vert-louis.png', cat: 'idol' },
+        { name: 'Louis1', file: 'frames/frame-2vert-louis1.png', cat: 'idol' },
+        { name: 'Seonghyeon', file: 'frames/frame-2vert-seonghyeon.png', cat: 'idol' },
+        { name: 'Pembalap', file: 'frames/frame-2vert-pembalap.png', cat: 'idol' },
+        { name: 'Juhoon', file: 'frames/frame-2vert-juhoon.png', cat: 'idol' },
+        { name: 'Juhoon1', file: 'frames/frame-2vert-juhoon1.png', cat: 'idol' },
+        { name: 'Dilan', file: 'frames/frame-2vert-dilan.png', cat: 'idol' },
+        { name: '2V Maroon', file: 'frames/frame-2vert-maroon.png', cat: 'maroon'}
       ],
       '1-single': [
         { name: 'Polos (Warna Otomatis)', file: 'none', cat: 'all' },
